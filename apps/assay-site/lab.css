@@ -1,7 +1,21 @@
 [hidden] { display: none !important; }
 .mast { display:flex; align-items:center; justify-content:space-between; gap:28px; padding-block:38px; }
 #engraving { width:29%; fill:none; stroke:currentColor; stroke-width:.9; }
-#heading { font:48px/1.12 Georgia,serif; letter-spacing:-.05em; margin:12px 0; }
+#heading, #models-title { font:48px/1.12 Georgia,serif; letter-spacing:-.05em; margin:12px 0; }
+#plot { width:100%; display:block; font:12px var(--mono); }
+#plot path, #plot circle { stroke:var(--ink); fill:var(--paper); }
+#plot .grid { stroke:var(--rule); stroke-dasharray:3 5; }
+#plot .efficient { fill:var(--ink); }
+#points > div { border-block-start:1px solid; padding:12px 0; overflow-wrap:anywhere; font-size:14px; }
+#points p { font:14px/1.8 var(--mono); }
+.controls label, .controls legend { display:block; font:bold 13px/1.5 Arial,sans-serif; margin-top:14px; }
+.controls input, .controls select { display:block; width:100%; padding:9px; background:white; border:1px solid #777; font:14px var(--mono); margin-top:4px; }
+.controls fieldset { margin:20px 0 0; min-width:0; padding:0 14px 16px; border:1px solid var(--rule); }
+.controls button { margin-top:14px; font-size:14px; }
+.controls .primary { width:100%; }
+.controls .prices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#badge { display:block; font:bold 14px/1.4 var(--mono); margin-top:16px; }
+#steps .primary { width:auto; }
 #planner, #models { margin-top:76px; border-top:2px solid; }
 .toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 #lab .list-head { padding-block:14px; }

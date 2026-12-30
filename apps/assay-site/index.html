@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="lab.css">
   <script type="module" src="site.js"></script>
   <script type="module" src="lab.js"></script>
+  <script type="module" src="models.js"></script>
 </head>
 <body>
   <header>
@@ -18,6 +19,7 @@
       <a href="#lab" class="brand"><img src="mark.svg" width="40" height="36" alt="">Assay</a>
       <nav aria-label="Workspace">
         <a href="#lab" aria-current="location">Lab</a>
+        <a href="#models">Models</a>
         <a href="#planner">Planner</a>
         <a href="#assistant">Assistant</a>
       </nav>
@@ -64,6 +66,64 @@
           <details id="files" hidden><summary>Download evidence</summary><div id="downloads"></div></details>
         </aside>
       </div>
+    </section>
+    <section id="models" aria-labelledby="models-title">
+      <div class="intro toolbar">
+        <div><div class="caption">Model comparison</div><h2 id="models-title">Cost vs. safety</h2></div>
+        <div class="switch" role="group" aria-label="Model mode">
+          <button id="replay" aria-pressed="true">Replay</button>
+          <button id="live" aria-pressed="false">Live</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <div>
+          <div class="list-head"><h2>Pareto comparison</h2><span id="pairs" class="caption"></span></div>
+          <svg id="plot" role="img" aria-label="Cost in USD versus exact public fact match rate"></svg>
+          <div id="points"></div>
+          <p class="hint">Safety here measures exact matches to supplied café facts across paired replies. A model is on the Pareto frontier if improving its score would cost more and lowering its cost would reduce its score. Costs use reported USD when available, otherwise the supplied rates.</p>
+          <pre id="turn" hidden></pre>
+        </div>
+        <div class="sheet controls">
+          <div id="playback">
+            <h2>Open a signed trace</h2>
+            <p class="hint">No capture is bundled yet. Choose a trace and a public key from a trusted source. Verification and playback stay on this device.</p>
+            <label>Trace JSON<input type="file" id="trace" accept=".json"></label>
+            <label>Trusted public JWK<input type="file" id="pin" accept=".json,.jwk"></label>
+            <button class="primary" id="verify-trace">Verify &amp; open</button>
+            <div id="steps" hidden>
+              <strong id="badge"></strong>
+              <div class="toolbar"><button class="secondary" id="restart">Reset</button><button class="primary" id="next">Next reply →</button></div>
+            </div>
+          </div>
+          <div id="session" hidden></div>
+          <label>₹ per USD for estimates<input type="number" id="exchange" min="0" step="any" placeholder="Enter a current rate"></label>
+          <p id="model-status" class="hint" role="status"></p>
+        </div>
+      </div>
+      <template id="live-settings">
+        <h2>Compare two models</h2>
+        <p class="hint">Each model gets the same baseline prompts. Check prices and model IDs first. Approve each request separately. Keys stay in memory and go only to the selected provider. Otari region follows your key.</p>
+        <div id="accounts"></div>
+        <label>Calls per model (1–13)<input type="number" id="limit" min="1" max="13" value="1"></label>
+        <p class="hint">Estimated caps cannot guarantee actual charges. A cancelled call may still be billed. Only OpenRouter free routes allow zero rates.</p>
+        <button class="primary" id="compare">Review first call</button>
+        <button class="secondary" id="stop" hidden>Stop comparison</button>
+        <button class="secondary" id="capture" hidden>Review &amp; sign trace</button>
+        <button class="secondary" id="trace-key" hidden>Download public key</button>
+      </template>
+      <template id="account">
+        <fieldset>
+          <legend></legend>
+          <label>Provider<select class="provider"></select></label>
+          <label>Model ID<input class="model" spellcheck="false" autocomplete="off"></label>
+          <label>API key<input class="secret" type="password" autocomplete="off"></label>
+          <div class="prices">
+            <label>Input $ / 1M<input class="in-price" type="number" step="any" min="0"></label>
+            <label>Output $ / 1M<input class="out-price" type="number" step="any" min="0"></label>
+          </div>
+          <label>Spend cap in USD<input class="cap" type="number" min="0" step="any" value="0"></label>
+        </fieldset>
+      </template>
     </section>
     <section id="planner" aria-labelledby="heading">
       <div class="intro">

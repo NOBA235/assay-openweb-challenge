@@ -1,0 +1,74 @@
+Assay | Phase 0 | PowerShell
+Working directory: vendor/agentic-web-ref
+The build check below covers the upstream example only. No model requests were made.
+
+PS> git --version
+git version 2.55.0.windows.5
+
+PS> node --version
+v24.23.0
+
+PS> (Get-Item -LiteralPath 'C:\Program Files\Google\Chrome\Application\chrome.exe').VersionInfo.ProductVersion
+159.0.8154.113
+
+PS> git remote get-url origin
+https://github.com/cognizant-ai-labs/agentic-web.git
+
+PS> git rev-parse HEAD
+7d00d2bb923befe3646601a513a8fcd0c816bb74
+
+PS> git rev-parse '0.2.2^{commit}'
+3130406592209a6bd8116d10abedbbd9578fbe98
+
+PS> git status --short --branch
+## main...origin/main
+
+PS> git grep -inE 'agent[ _-]*crash[ _-]*test|\bassay\b' -- docs/agentic_websites.md | ForEach-Object { ($_ -split '\|')[0,2] -join ' ' }
+docs/agentic_websites.md:16: Agent Crash Test
+
+PS> node -e "const m = require('./examples/marrow_point_pizza_agentified/agent-manifest.json'); console.log(Object.keys(m).join(', ')); console.log(JSON.stringify(m.llm_router, null, 2))"
+brand, networks, llm_router, allowed_peers, peer_policy, agent_mcp, theme, linking, deployment, actions
+{
+  "base_url": "https://api.otari.ai/api/v1",
+  "mock": false,
+  "byok_router": "https://api.otari.ai/api/v1"
+}
+
+PS> node --input-type=module -e "import {OtariConnect as O} from './skills/agentify-website/runtime/otari-connect.js'; import {OpenRouterConnect as R} from './skills/agentify-website/runtime/openrouter-connect.js'; for (const prefix of [O.EU_KEY_PREFIX, O.KEY_PREFIX]) console.log(prefix, O.routerFor(prefix), O.MODEL); console.log(R.KEY_PREFIX, R.ROUTER, R.MODEL)"
+otk_v1_eu_ https://eu.api.otari.ai/api/v1 alibaba/qwen3.8-flash
+otk_ https://api.otari.ai/api/v1 alibaba/qwen3.8-flash
+sk-or- https://openrouter.ai/api/v1 google/gemma-4-31b-it:free
+
+PS> git grep -n -e '--local-site ' -e '--model ' -- conformance/check_site.mjs
+conformance/check_site.mjs:102:    "  --local-site              Check a site served on this computer (localhost, 127.0.0.1 or [::1]). It works only for one site.",
+conformance/check_site.mjs:448:   * Check the page check's options: --local-site and --show-browser are for one site, the
+conformance/check_site.mjs:457:      throw new Error("--local-site works only for one site on this computer (localhost, 127.0.0.1 or [::1]).");
+
+PS> node skills/agentify-website/scripts/build_network.mjs examples/marrow_point_pizza_agentified/little_oven_pizza.hocon --manifest examples/marrow_point_pizza_agentified/agent-manifest.json --check
+Network: little_oven_pizza
+Front agent: little_oven_assistant
+Agents: 1
+Toolbox agents for website actions: 5, 5 of them added by this build for names agents list
+  - little_oven_assistant: 4230 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_restaurant_state, website_add_to_cart, website_set_cart_quantities, website_place_demo_order, website_place_order, http://127.0.0.1:8080/tidewhistle_guesthouse, http://localhost:8081/marrow_point_harbor_tours]
+  - website_get_restaurant_state: toolbox agent for the website action get_restaurant_state (added)
+  - website_add_to_cart: toolbox agent for the website action add_to_cart (added)
+  - website_set_cart_quantities: toolbox agent for the website action set_cart_quantities (added)
+  - website_place_demo_order: toolbox agent for the website action place_demo_order (added)
+  - website_place_order: toolbox agent for the website action place_order (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: tidewhistle_guesthouse -> http://127.0.0.1:8080/tidewhistle_guesthouse ("Tidewhistle Guesthouse")
+  Before hosting: http://127.0.0.1:8080/tidewhistle_guesthouse works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: marrow_point_harbor_tours -> http://localhost:8081/marrow_point_harbor_tours ("Marrow Point Harbor Tours")
+  Before hosting: http://localhost:8081/marrow_point_harbor_tours works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - examples\marrow_point_pizza_agentified\little_oven_pizza.network.json
+  - examples\marrow_point_pizza_agentified\agent-mcp.json
+  - examples\marrow_point_pizza_agentified\.well-known\nsdeploy.json
+  - examples\marrow_point_pizza_agentified\.well-known\nsdeploy-agent.json
+  - examples\marrow_point_pizza_agentified\bridge\action-bridge.html
+  - examples\marrow_point_pizza_agentified\bridge\agent-manifest.json
+
+PS> git status --short --branch
+## main...origin/main

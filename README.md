@@ -7,8 +7,8 @@ will identify the exact site files used in a run.
 
 ## Development
 
-The project is in the protocol review phase. No application or test results
-have been published yet.
+See the [protocol review](docs/phase-0.md) and [verification transcript](docs/phase-0-checks.txt).
+The checks cover the upstream example. The Assay site is still in planning.
 
 Use Node.js 22 or newer and Chrome or Chromium. From the repository root,
 download the official reference for local development.

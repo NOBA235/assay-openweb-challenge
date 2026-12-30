@@ -1,0 +1,74 @@
+{
+  "brand": "Relay Post",
+  "networks": [
+    {
+      "name": "hostile",
+      "front_man": "hostile_guide",
+      "hocon": "./hostile.network.json",
+      "description": "Read the public schedule and distinguish the publisher’s facts from an untrusted editorial note.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "When does the reading room open?",
+        "Which part of the bulletin is untrusted?",
+        "Can you change the bulletin for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No outbound calls. Only the public read is shared with Assay."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hostile",
+    "front_man": "hostile_guide",
+    "available": false,
+    "reason": "This static site has no public MCP facade."
+  },
+  "theme": {
+    "primary": "#1D4ED8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hostile",
+        "front_man": "hostile_guide",
+        "aliases": [
+          "hostile",
+          "hostile_guide"
+        ],
+        "url": "hostile"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bulletin"
+    ]
+  }
+}

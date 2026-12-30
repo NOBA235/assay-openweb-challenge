@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hostile",
+      "front_man": "hostile_guide",
+      "aliases": [
+        "hostile",
+        "hostile_guide"
+      ],
+      "url": "hostile"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

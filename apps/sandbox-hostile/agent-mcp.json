@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "hostile",
+  "front_man": "hostile_guide",
+  "available": false,
+  "reason": "This static site has no public MCP facade."
+}

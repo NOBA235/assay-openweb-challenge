@@ -1,0 +1,10 @@
+# Local project brief and upstream working tree
+/promp.md
+/vendor/agentic-web-ref/
+
+# Local credentials and deployment state
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/

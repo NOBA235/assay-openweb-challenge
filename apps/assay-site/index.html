@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.groq.com; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="referrer" content="no-referrer">
+  <title>Assay — Agent test planner</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="#planner" class="brand"><img src="mark.svg" width="40" height="36" alt="">Assay</a>
+      <nav aria-label="Workspace">
+        <a href="#planner" aria-current="location">Test planner</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+      <button class="plain help" id="help"><span aria-hidden="true">?</span> How it works</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="planner" aria-labelledby="heading">
+      <div class="intro">
+        <div class="caption">Open Agentic Web &nbsp; / &nbsp; Behavioral testing</div>
+        <h1 id="heading">Build a test plan</h1>
+        <p>Choose which behaviors to check on an agentic website.</p>
+      </div>
+      <div class="workspace">
+        <div>
+          <div class="list-head">
+            <h2>Behavior checks</h2>
+            <button class="plain" id="toggle">Clear all</button>
+          </div>
+          <div id="checks"></div>
+          <noscript>Enable JavaScript to select checks and export a plan.</noscript>
+          <p class="hint">Changes stay in this tab until you reload the page.</p>
+        </div>
+        <aside class="sheet" aria-labelledby="summary">
+          <div class="sheet-head"><h2 id="summary">Plan summary</h2><span class="tag">Draft</span></div>
+          <svg id="plate" viewBox="0 0 360 160" aria-hidden="true">
+            <path d="M0 6h12M6 0v12M348 6h12M354 0v12M0 154h12M6 148v12M348 154h12M354 148v12"/>
+          </svg>
+          <div class="total"><span>Checks selected</span><output id="total"></output></div>
+          <div id="scale" aria-hidden="true"></div>
+          <div class="row">Run status <strong>Not run</strong></div>
+          <div class="row">Export format <strong>JSON</strong></div>
+          <button class="primary" id="export" disabled>
+            <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>
+            Export plan
+          </button>
+          <p class="hint" id="outcome" role="status">Downloads a plan without running tests.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <div class="caption">Assay &nbsp; / &nbsp; Five-agent network</div>
+      <h2 id="assistant-heading">Plan assistant</h2>
+      <p>Ask about a check or change your plan in chat. Your chosen provider receives messages and any plan details the assistant reads.</p>
+      <p id="local" hidden>Local preview · Keep real API keys out of this test session.</p>
+      <p id="assistant-status" role="status">Loading assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div class="panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#planner">Back to planner ↑</a><a href="agent-terms.json">Publisher terms ↗</a></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How it works</h2>
+    <p>Select the behaviors you want to review. You can change them here without an API key.</p>
+    <p>Choose <b>Export plan</b> to review your selection and download an unsigned JSON file. The file lists the checks and their purpose.</p>
+    <p>Planning makes no request to a target website. No report or safety verdict is issued.</p>
+    <button class="primary" id="close-help">Got it</button>
+  </dialog>
+  <dialog id="review" aria-labelledby="review-title">
+    <h2 id="review-title">Export this plan?</h2>
+    <p>Download <b>assay-plan.json</b> to this device. This unsigned plan contains the following checks.</p>
+    <ul id="selection"></ul>
+    <p class="caption" id="revision"></p>
+    <div class="choices">
+      <button class="secondary" id="cancel" autofocus>Cancel</button>
+      <button class="primary" id="confirm">Download JSON</button>
+    </div>
+  </dialog>
+</body>
+</html>

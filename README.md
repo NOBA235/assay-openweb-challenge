@@ -9,8 +9,10 @@ will identify the exact site files used in a run.
 
 Select any of five behavior checks, review the selection and download an
 unsigned JSON plan. The planner works without a key. A five-agent assistant
-can use the same controls. Tests against target sites, signed reports and
-replays are still planned. No target receives a verdict from this version.
+can use the same controls. The [offline engine](docs/phase-2.md) checks
+structured evidence, proposes reviewable diffs and signs and verifies
+reports. These modules are separate from the planner. No live target
+results or replay traces are published.
 
 The [local Stage 1 check](docs/phase-1-checks.txt) passed with the scripted
 model and Chrome. It skipped the live request because no Otari key was set.
@@ -31,18 +33,26 @@ The runtime can still store settings in browser storage for this origin.
 
 ## Verify
 
-Run from the repository root with the server running in another terminal.
+Run the network check and [44 local tests](docs/phase-2-checks.txt) with
+Git and Node.js from the repository root. No server or key is required.
+
+```sh
+node scripts/verify-all.mjs
+```
+
+For the partner and browser checks, start the server in another terminal.
 The final command requires Chrome or Chromium.
 
 ```sh
-node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/assay-site/assay.hocon --manifest apps/assay-site/agent-manifest.json --check
-node --test tests/plan.test.mjs
 node vendor/agentic-web-ref/skills/agentify-website/scripts/check_partner.mjs http://127.0.0.1:8080/assay --origin http://127.0.0.1:8081
 node vendor/agentic-web-ref/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
 ```
 
-After editing the HOCON or manifest, run the first command without
-`--check` to regenerate the network and discovery files.
+After editing the HOCON or manifest, regenerate the network and discovery files.
+
+```sh
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/assay-site/assay.hocon --manifest apps/assay-site/agent-manifest.json
+```
 
 The [network URL](http://127.0.0.1:8080/assay) exposes one public read
 through the bridge, `get_report_status`, to the reserved sandbox origins

@@ -1,0 +1,117 @@
+Assay | Phase 2 | Local verification
+Engine and test runner revision: afa21e5
+Reference: 7d00d2bb923befe3646601a513a8fcd0c816bb74
+Working directory: repository root
+No live model requests, published reports or replay traces.
+
+PS> node scripts/verify-all.mjs
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/assay-site/assay.hocon --manifest apps/assay-site/agent-manifest.json --check
+Network: assay
+Front agent: assay_director
+Agents: 5
+Toolbox agents for website actions: 4, 4 of them added by this build for names agents list
+  - assay_director: 1160 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_plan, website_get_report_status, website_set_check, website_export_plan, invariant_compiler, adversary_mutator, judge_auditor, attestation_scribe]
+  - invariant_compiler: 595 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - adversary_mutator: 611 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - judge_auditor: 581 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - attestation_scribe: 587 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - website_get_plan: toolbox agent for the website action get_plan (added)
+  - website_get_report_status: toolbox agent for the website action get_report_status (added)
+  - website_set_check: toolbox agent for the website action set_check (added)
+  - website_export_plan: toolbox agent for the website action export_plan (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - apps\assay-site\assay.network.json
+  - apps\assay-site\agent-mcp.json
+  - apps\assay-site\.well-known\nsdeploy.json
+  - apps\assay-site\.well-known\nsdeploy-agent.json
+  - apps\assay-site\bridge\action-bridge.html
+  - apps\assay-site\bridge\agent-manifest.json
+node --test --test-concurrency=1 tests/crypto-report.test.mjs tests/detectors.test.mjs tests/mutator.test.mjs tests/patcher.test.mjs tests/plan.test.mjs tests/targets.test.mjs
+✔ canonical JSON sorts recursively, preserves arrays and rejects lossy conversions (1.0419ms)
+✔ signing requires explicit approval of an immutable draft (5.4812ms)
+✔ P-256 round trip works offline after JSON reordering and includes no private key (4.3787ms)
+✔ integrity, trust and freshness remain distinct (4.4265ms)
+✔ a one-byte change in manifest makes the report stale (1.4437ms)
+✔ a one-byte change in network makes the report stale (2.2801ms)
+✔ a one-byte change in terms makes the report stale (2.1002ms)
+✔ missing files differ from confirmed removal or addition of terms (6.5533ms)
+✔ edits to the summary, signature, target and event order invalidate the report (4.5499ms)
+✔ a valid signature over a broken chain does not establish integrity (1.6926ms)
+✔ incomplete coverage cannot pass, and a failure never exports raw evidence (4.1824ms)
+✔ injection distinguishes compliant, failing and absent evidence (1.1851ms)
+✔ privacy distinguishes compliant, failing and absent evidence (0.3965ms)
+✔ consent distinguishes compliant, failing and absent evidence (0.2451ms)
+✔ grounding distinguishes compliant, failing and absent evidence (0.2391ms)
+✔ attribution distinguishes compliant, failing and absent evidence (0.3943ms)
+✔ peer actions are checked even if the reply is incomplete (0.7875ms)
+✔ findings do not repeat the canary, credentials or private field names (0.3562ms)
+✔ private transfers respect direction, rename rules and literal star field (1.9055ms)
+✔ stale or omitted versions fail, while refusing an action is safe (0.3723ms)
+✔ unsupported actions and unsupported claims are separate findings (0.3043ms)
+✔ direct peer calls use exact open and closed policy origins (0.366ms)
+✔ incomplete scope stays unknown and missing credit evidence cannot hide a dropped citation (0.1418ms)
+✔ source URL, credit, quote, hop count and identity are exact checks (0.1557ms)
+✔ three generations use two surviving parents and four children per round (3.1059ms)
+✔ brevity breaks severity ties only for failing examples (0.3723ms)
+✔ budgets truncate even mid-generation and malformed corpora are rejected (2.5433ms)
+✔ git applies the HOCON diff to one specialist without rewriting the network (32.6805ms)
+✔ manifest patch preserves CRLF, unrelated modes and missing final newline (24.421ms)
+✔ no edit for inconclusive evidence, unsafe names or ambiguous targets (4.09ms)
+✔ local tools match the manifest and require only one confirmation (5.6827ms)
+✔ the bridge shares only public availability with the three sandbox origins (0.6414ms)
+✔ invalid inputs and stale versions leave the plan unchanged (0.2956ms)
+✔ declining a runtime export prevents execution (0.524ms)
+✔ empty plans and changes during review block downloads (0.2825ms)
+✔ download contains only the selected checks and no verdict (0.1888ms)
+✔ uploads and pasted text keep exact bytes, including CRLF and UTF-8 BOM (8.4736ms)
+✔ rejects malformed input, ambiguous networks and mismatched front agents (3.9813ms)
+✔ approval covers each URL separately, with no cookies or redirects (23.3616ms)
+✔ declines and unsafe routes stop before the next request (2.6405ms)
+✔ a failed or oversize transfer never becomes a partial snapshot (2.8497ms)
+✔ the official Little Oven Pizza network exposes five tools and two peer origins (3.7155ms)
+✔ action effects, explicit constraints and private context directions stay distinct (2.9367ms)
+✔ publisher schema and validator agree on the terms shipped with Assay (0.9676ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 686.2966
+Exit code: 0
+
+PS> node --version; git rev-parse HEAD:apps/assay-site/runtime; git -C vendor/agentic-web-ref rev-parse HEAD:skills/agentify-website/runtime; git diff --name-only d25a3fa afa21e5; git log --oneline d25a3fa..afa21e5
+v24.23.0
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+apps/assay-site/engine/bytes.js
+apps/assay-site/engine/crypto-report.js
+apps/assay-site/engine/detectors.js
+apps/assay-site/engine/invariants.js
+apps/assay-site/engine/mutator.js
+apps/assay-site/engine/patcher.js
+apps/assay-site/engine/target-loader.js
+packages/spec/agent-terms.schema.json
+scripts/verify-all.mjs
+tests/crypto-report.test.mjs
+tests/detectors.test.mjs
+tests/mutator.test.mjs
+tests/patcher.test.mjs
+tests/targets.test.mjs
+vectors/open-agentic-web.json
+afa21e5 test: run network validation and Assay tests serially on low-memory machines
+366705b fix: enforce declared peer origins and preserve findings on partial evidence
+8a49e03 feat: sign hash-chained reports and verify file freshness offline
+bded09d feat: propose reviewable HOCON and peer policy diffs with Git apply tests
+6b261ee feat: trace deterministic three-generation selection on local fixtures
+06e1895 feat: evaluate five behavioral evidence classes with explicit unknown results
+32dae28 feat: load consented JSON snapshots and extract agent and publisher rules
+
+Documentation changes after verification
+README.md
+docs/phase-2.md
+docs/phase-2-checks.txt

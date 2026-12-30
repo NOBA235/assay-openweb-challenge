@@ -123,6 +123,20 @@ async function mountAssistant() {
       originUrl: new URL("./", import.meta.url).href,
       sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", import.meta.url).href,
     });
+    const reviewPeer = engine.onConsent;
+    engine.onConsent = async info => {
+      const origins = engine.top.manifest.allowed_peers;
+      if (info.kind !== "network" || !origins.some(origin => new URL(origin).host === info.peerOrigin) ||
+          typeof info.requestText !== "string" || !info.requestText.trim()) return "decline";
+      // Keep the runtime card, but show the complete request and require a
+      // separate decision for every call, including repeat visits to a peer.
+      const decision = reviewPeer(info);
+      const card = document.querySelector("#ns-msgs .ns-consent:has(.ns-consent-actions)");
+      const request = card?.querySelector(".ns-consent-req");
+      if (request) request.textContent = info.requestText;
+      card?.querySelector('[data-d="always"]')?.remove();
+      return await decision === "allow" && request ? "allow" : "decline";
+    };
     const fallback = engine.onActionConfirm;
     engine.onActionConfirm = items => {
       const own = items.find(item => item.origin === location.origin && item.action === "export_plan");

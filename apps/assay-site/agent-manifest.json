@@ -23,11 +23,15 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local planning only. No outbound peer calls."
+    "note": "Only the three local sandboxes may be contacted, after approval for each request."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

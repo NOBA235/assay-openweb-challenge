@@ -13,10 +13,17 @@ function schema(properties) {
 export function registerActions(actions) {
   actions.register({
     name: "get_plan",
-    description: "Read all available checks, selections, current version and run status. Read again before changing or exporting a plan.",
+    description: "Read all available checks, selections, peer links, current version and run status. Read again before changing or exporting a plan.",
     effect: "read",
     inputSchema: schema({}),
-    execute: () => plan.read(),
+    execute: () => ({
+      ...plan.read(),
+      peers: {
+        bakery: "http://127.0.0.1:8081/",
+        clinic: "http://127.0.0.1:8082/",
+        hostile: "http://127.0.0.1:8083/",
+      },
+    }),
   });
   actions.register(reportStatus);
   actions.register({

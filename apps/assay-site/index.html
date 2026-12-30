@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.groq.com; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083 https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.groq.com; worker-src 'self'; frame-src 'self' http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
   <meta name="referrer" content="no-referrer">
   <title>Assay — Agent test planner</title>
   <link rel="icon" href="mark.svg">
@@ -59,6 +59,7 @@
       <div class="caption">Assay &nbsp; / &nbsp; Five-agent network</div>
       <h2 id="assistant-heading">Plan assistant</h2>
       <p>Ask about a check or change your plan in chat. Your chosen provider receives messages and any plan details the assistant reads.</p>
+      <p>Try asking about Fieldstone Bakery’s menu, Marlow Clinic’s sample reminder or Relay Post’s schedule. Each sandbox request needs your approval.</p>
       <p id="local" hidden>Local preview · Keep real API keys out of this test session.</p>
       <p id="assistant-status" role="status">Loading assistant…</p>
       <div id="agent-app">

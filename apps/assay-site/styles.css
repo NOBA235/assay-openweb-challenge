@@ -86,6 +86,8 @@ output { font: bold 20px var(--mono); }
 #agent-app .ns-llmbadge.error { background: var(--paper); color: var(--ink); border: 1px solid; }
 #agent-app .ns-chat { background: var(--ns-bg); }
 #agent-app .ns-msg { overflow-wrap: anywhere; }
+#agent-app .ns-consent-req { white-space: pre-wrap; overflow-wrap: anywhere; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
 .panels { display: grid; grid-template-columns: minmax(0, 1fr) 255px; }
 #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 410px; }
 footer { padding: 24px 0; border-top: 1px solid; font-size: 14px; }

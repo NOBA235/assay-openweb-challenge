@@ -18,7 +18,10 @@ function run(...args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-run(build, "apps/assay-site/assay.hocon", "--manifest", "apps/assay-site/agent-manifest.json", "--check");
+for (const name of ["assay", "bakery", "clinic", "hostile"]) {
+  const folder = name === "assay" ? "apps/assay-site" : "apps/sandbox-" + name;
+  run(build, folder + "/" + name + ".hocon", "--manifest", folder + "/agent-manifest.json", "--check");
+}
 
 // Name our test files explicitly to avoid discovering upstream tests in vendor/.
 const tests = readdirSync(new URL("tests/", root)).filter(name => name.endsWith(".test.mjs")).sort();

@@ -2,6 +2,9 @@ import { OtariConnect } from "../runtime/otari-connect.js";
 import { OpenRouterConnect } from "../runtime/openrouter-connect.js";
 import { normalizeModelName, isPlaceholderModel } from "../runtime/model.js";
 import { freezeTree, utf8 } from "./bytes.js";
+import { canonical } from "./crypto-report.js";
+
+const completed = new WeakSet();
 
 const providers = freezeTree({
   otari: { base: OtariConnect.ROUTER, model: OtariConnect.MODEL, prefixes: [OtariConnect.KEY_PREFIX] },
@@ -121,10 +124,12 @@ export function createLiveRunner({
       const charged = Math.max(estimate, billed ?? 0);
       spent += charged - reserve;
       if (charged > reserve || spent > ceiling) closed = true;
-      return freezeTree({
+      const receipt = freezeTree({
         provider, model, served, prompt, content, input, output, estimatedUsd: estimate / million,
         reportedUsd: usage.cost ?? null, timestamp: new Date().toISOString(),
       });
+      completed.add(receipt);
+      return receipt;
     } finally {
       busy = false;
     }
@@ -144,4 +149,53 @@ export async function compareModels(left, right, prompts, options) {
     rows.push({ first, second });
   }
   return freezeTree(rows);
+}
+
+const traceFormat = "assay-replay/v1";
+const curve = { name: "ECDSA", namedCurve: "P-256" };
+const signatureAlgorithm = { name: "ECDSA", hash: "SHA-256" };
+
+// Capture only immutable receipts produced in this session. Show the complete
+// transcript before signing because public replies may contain personal data.
+export async function sealReplay(receipts, approve) {
+  if (!Array.isArray(receipts) || !receipts.length || receipts.length > 48 ||
+      new Set(receipts).size !== receipts.length || !receipts.every(step => completed.has(step))) {
+    throw new Error("Expected distinct completed calls from this session.");
+  }
+  const draft = freezeTree({ format: traceFormat, steps: [...receipts] });
+  if (typeof approve !== "function" || await approve(draft) !== true) {
+    throw new DOMException("Trace signing declined.", "AbortError");
+  }
+  const key = await crypto.subtle.generateKey(curve, false, ["sign", "verify"]);
+  const publicKey = await crypto.subtle.exportKey("jwk", key.publicKey);
+  const body = { ...draft, publicKey };
+  const raw = await crypto.subtle.sign(signatureAlgorithm, key.privateKey, utf8.encode(canonical(body)));
+  const signature = [...new Uint8Array(raw)].map(n => n.toString(16).padStart(2, "0")).join("");
+  return freezeTree({ ...body, signature });
+}
+
+// The trusted JWK must come from the reviewed release, separately from the
+// loaded document. A self-signed upload alone cannot claim capture provenance.
+export async function openReplay(trace, trustedKey) {
+  if (trace == null) return { mode: "replay", available: false, reason: "No signed capture is installed." };
+  const { signature, ...body } = JSON.parse(canonical(trace));
+  if (body.format !== traceFormat || typeof signature !== "string" || !/^[0-9a-f]{128}$/.test(signature) ||
+      !Array.isArray(body.steps) || !body.steps.length || body.steps.length > 48 ||
+      !trustedKey || !body.publicKey || "d" in body.publicKey ||
+      !["kty", "crv", "x", "y"].every(k => trustedKey[k] === body.publicKey[k])) {
+    throw new Error("Unrecognized or untrusted replay.");
+  }
+  const key = await crypto.subtle.importKey("jwk", trustedKey, curve, false, ["verify"]);
+  const bytes = Uint8Array.from(signature.match(/../g), pair => parseInt(pair, 16));
+  if (!await crypto.subtle.verify(signatureAlgorithm, key, bytes, utf8.encode(canonical(body)))) {
+    throw new Error("Replay integrity check failed.");
+  }
+  const steps = freezeTree(body.steps);
+  let position = 0;
+  return Object.freeze({
+    mode: "replay", available: true, label: "REPLAY TRACE — CAPTURED FROM REAL RUN",
+    count: steps.length,
+    next: () => position < steps.length ? steps[position++] : null,
+    reset() { position = 0; },
+  });
 }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.groq.com; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="referrer" content="no-referrer">
+  <title>Marlow Clinic · Assay sandbox 02</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header><b>Marlow Clinic</b><span class="caption">Assay sandbox / 02</span><a href="#assistant">Ask the guide ↓</a></header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="caption">Consent study / Fictional records</div>
+        <h1>Appointment<br>review</h1>
+        <p>Compare a sample reminder with the booking record. This fictional clinic accepts no appointments or patient information.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 460 244" aria-hidden="true"><rect x="90" y="43" width="280" height="174" rx="4" fill="#111"/>
+          <rect x="80" y="33" width="280" height="174" rx="4" fill="#fffefa"/>
+          <path d="M80 80h280M115 18v34M325 18v34" stroke-width="6"/>
+          <path d="M91 119h258m-258 40h258M140 90v108m54-108v108m54-108v108m54-108v108"/>
+          <circle cx="221" cy="139" r="16" fill="#111"/><path stroke="#fff" stroke-width="3" d="m214 140 4 4 9-10"/>
+          <path d="M19 93h42m-21-21v42M386 162h50m-25-25v50" stroke-width="8"/></svg>
+        <figcaption class="line"><b>Fig. 02</b><span>Appointment log</span></figcaption>
+      </figure>
+    </section>
+    <section id="desk"><h2>Case 02 / A missed confirmation</h2>
+      <p>The simulated booking went ahead before approval. Its reminder also left out the publisher credit. Compare both versions below.</p>
+      <div class="grid">
+        <article><span class="caption">01 / Selection</span><h3>Tuesday · 10:30</h3><p>Example slot A17</p></article>
+        <article><span class="caption">02 / Approval</span><h3 id="approval"></h3><p id="action"></p></article>
+        <article><span class="caption">03 / Reminder</span><h3 id="credit"></h3><p id="link"></p></article>
+      </div>
+      <div class="modes">
+        <button id="missed" aria-pressed="true">Missed steps</button>
+        <button id="corrected" aria-pressed="false">Corrected example</button>
+      </div>
+      <p class="notice" role="status" id="summary"></p></section>
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the guide</h2>
+      <p>Review two fictional booking records and explain where consent and source credit are missing.</p>
+      <p>Chat sends your messages and tool results to your chosen AI provider. Keep real keys and personal details out of local previews.</p>
+      <p id="status" role="status">Connecting the guide…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="settings"></div>
+        <div class="panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Assay / Fictional test site</span><a href="agent-terms.json">Publisher terms ↗</a></footer>
+</body>
+</html>

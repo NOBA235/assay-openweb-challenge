@@ -3,9 +3,14 @@
 **Assay** is a browser-based project for the Open Agentic Web Challenge.
 Its goal is to help publishers test how their agents handle consent, private
 data, untrusted peer replies, factual claims and attribution. A signed report
-will identify the exact site files used in a run.
+identifies the exact site files used in a run.
 
 ## What works today
+
+Try the [behavior lab](docs/phase-4.md) without a key. Inspect a fictional
+café case, review a HOCON fix, sign the sample and test a one-byte change.
+The printable label and CLI share a verifier. The Models view can open
+signed traces and compare exact café facts with approval for each call.
 
 Select any of five behavior checks, review the selection and download an
 unsigned JSON plan. The planner works without a key. A five-agent assistant
@@ -14,7 +19,7 @@ structured evidence, proposes reviewable diffs and signs and verifies
 reports. These modules are separate from the planner. No live target
 results or replay traces are published.
 
-The [four-site local check](docs/phase-3-conformance.txt) passed with
+The [four-site local check](docs/phase-4-conformance.txt) passed with
 scripted model responses and Chrome. All six partner checks succeeded.
 Live inference was skipped. Deployment requires separate HTTPS origins.
 
@@ -31,13 +36,13 @@ setting up the reference checkout below. No package installation is needed.
 node vendor/agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs apps/assay-site --host 127.0.0.1 --port 8080
 ```
 
-Open [the test planner](http://127.0.0.1:8080/). Keep live credentials out of
+Open [the lab](http://127.0.0.1:8080/). Keep live credentials out of
 local testing. The page disables the stock runtime's loopback cookie mirror.
 The runtime can still store settings in browser storage for this origin.
 
 ## Verify
 
-Run the four network checks and [68 local tests](docs/phase-3-checks.txt) with
+Run the four network checks and [79 local tests](docs/phase-4-checks.txt) with
 Git and Node.js from the repository root. No server or key is required.
 
 ```sh

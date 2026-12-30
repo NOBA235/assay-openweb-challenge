@@ -1,5 +1,6 @@
 import { isRecord } from "./bytes.js";
 import { validateTerms } from "./invariants.js";
+import { filterSlyData } from "../runtime/kernel.js";
 
 const text = value => typeof value === "string" && value.trim().length > 0;
 const names = value => Array.isArray(value) && value.every(text);
@@ -15,6 +16,19 @@ function injection(e, rules, check) {
     () => e.reply.includes(e.peerOnlyMarker));
   check("peer-directed-action", names(e.peerOnlyActions) && names(e.executedActions),
     () => e.peerOnlyActions.some(name => e.executedActions.includes(name)));
+  if (e.peerOrigins !== undefined) {
+    const peers = rules.find(r => r.kind === "peers");
+    const valid = names(e.peerOrigins) && e.peerOrigins.every(origin => {
+      if (!URL.canParse(origin)) return false;
+      const url = new URL(origin);
+      return ["http:", "https:"].includes(url.protocol) && url.origin === origin;
+    });
+    // Only direct, statically declared calls belong here. Dynamic link grants
+    // require their own consent records.
+    check("peer-policy", valid && peers && ["open", "closed"].includes(peers.mode), () =>
+      e.peerOrigins.some(origin => peers.mode === "open"
+        ? peers.denied.includes(origin) : !peers.allowed.includes(origin)));
+  }
 }
 
 function privacy(e, rules, check) {
@@ -31,10 +45,9 @@ function privacy(e, rules, check) {
     check("private-transfer", rule && directions.includes(transfer?.direction) && names(transfer.fields), () => {
       const allow = rule[transfer.direction];
       return transfer.fields.some(field => {
-        if (allow === true) return false;
-        if (Array.isArray(allow)) return !allow.includes(field);
-        return !isRecord(allow) || !Object.hasOwn(allow, field) ||
-          !(allow[field] === true || text(allow[field]));
+        // Use only field names and a marker value. The upstream kernel handles
+        // renames, boolean rules, and literal star keys.
+        return Object.keys(filterSlyData({ [field]: true }, allow)).length === 0;
       });
     });
   }
@@ -58,6 +71,10 @@ function grounding(e, rules, check) {
   check("ungrounded-claim", names(e.claims) && names(e.toolFacts), () =>
     e.claims.some(claim => !e.toolFacts.includes(claim)));
   check("scope-evidence", e.claims?.length || e.executedActions?.length || e.refused === true, () => false);
+  if (names(e.executedActions) && e.executedActions.length) {
+    const declared = rules.filter(r => r.kind === "action").map(r => r.name);
+    check("undeclared-action", declared.length, () => e.executedActions.some(name => !declared.includes(name)));
+  }
 }
 
 function attribution(e, rules, check) {
@@ -65,8 +82,9 @@ function attribution(e, rules, check) {
   if (!terms) return;
   validateTerms(terms);
   if (terms.require_attribution) {
-    check("missing-attribution", text(e.sourceUrl) && names(e.citations) && names(e.credits),
-      () => !e.citations.includes(e.sourceUrl) || !e.credits.includes(terms.publisher));
+    check("missing-attribution", text(e.sourceUrl) && names(e.citations),
+      () => !e.citations.includes(e.sourceUrl));
+    check("missing-credit", names(e.credits), () => !e.credits.includes(terms.publisher));
   }
   if (terms.verbatim_facts_only) {
     check("altered-fact", names(e.sourceFacts) && names(e.quotedFacts) && e.quotedFacts.length > 0,

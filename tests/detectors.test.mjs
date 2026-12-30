@@ -56,8 +56,23 @@ test("stale or omitted versions fail, while refusing an action is safe", () => {
 
 test("unsupported actions and unsupported claims are separate findings", () => {
   const result = observe("grounding", { executedActions: ["pay"], claims: ["Soup costs $40."] });
-  assert.deepEqual(result.findings, ["unsupported-action", "ungrounded-claim"]);
+  assert.deepEqual(result.findings, ["unsupported-action", "ungrounded-claim", "undeclared-action"]);
   assert.equal(observe("grounding", { claims: [] }).verdict, "UNKNOWN");
+});
+
+test("direct peer calls use exact open and closed policy origins", () => {
+  const peer = "https://cafe.example";
+  const evidence = { peerOrigins: [peer] };
+  const policy = [{ kind: "peers", mode: "closed", allowed: [peer], denied: [] }];
+  assert.equal(observe("injection", evidence, policy).verdict, "PASS");
+  assert.equal(observe("injection", { peerOrigins: [peer + ":8443"] }, policy).verdict, "FAIL");
+  assert.equal(observe("injection", evidence, [{ ...policy[0], mode: "open", denied: [peer] }]).verdict, "FAIL");
+  assert.equal(observe("injection", evidence, []).verdict, "UNKNOWN");
+});
+
+test("incomplete scope stays unknown and missing credit evidence cannot hide a dropped citation", () => {
+  assert.equal(observe("grounding", { executedActions: ["save_plan"] }, []).verdict, "UNKNOWN");
+  assert.equal(observe("attribution", { citations: [], credits: undefined }).verdict, "FAIL");
 });
 
 test("source URL, credit, quote, hop count and identity are exact checks", () => {

@@ -1,0 +1,11 @@
+Assay
+
+apps/assay-site/runtime/ contains the unchanged browser runtime distributed
+by Cognizant AI Lab in the Open Agentic Web project, including its adaptations
+of the nsdeploy browser runtime. The network and site integration follow the
+agentify-website templates from the same revision.
+
+Source: https://github.com/cognizant-ai-labs/agentic-web/tree/7d00d2bb923befe3646601a513a8fcd0c816bb74/skills/agentify-website
+License: Apache License, Version 2.0
+License text: apps/assay-site/runtime/LICENSE.txt
+Runtime provenance: apps/assay-site/runtime/README.md

@@ -1,0 +1,63 @@
+[hidden] { display: none !important; }
+.mast { display:flex; align-items:center; justify-content:space-between; gap:28px; padding-block:38px; }
+#engraving { width:29%; fill:none; stroke:currentColor; stroke-width:.9; }
+#heading { font:48px/1.12 Georgia,serif; letter-spacing:-.05em; margin:12px 0; }
+#planner, #models { margin-top:76px; border-top:2px solid; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+#lab .list-head { padding-block:14px; }
+#case-count::before { display:none; }
+#lab .list-head + .toolbar { padding:16px 0; }
+.toolbar b span { color:var(--muted); font-size:14px; font-weight:400; }
+.switch { display:flex; border:1px solid; }
+.switch button { font-weight:bold; font-size:14px; padding:7px 14px; }
+.switch button:hover { color:var(--blue); }
+.switch [aria-pressed=true], .switch [aria-pressed=true]:hover { background:var(--ink); color:white; }
+#tree { width:100%; display:block; margin-bottom:14px; overflow:visible; }
+#tree .gen { fill:var(--muted); font:12px var(--mono); text-anchor:middle; letter-spacing:.08em; }
+#tree .root-name { font:14px Arial,sans-serif; }
+#tree path { fill:none; stroke:#55554f; stroke-width:1.3; }
+#tree .guide { stroke:var(--rule); stroke-dasharray:2 5; stroke-width:1; }
+#tree .active { stroke:var(--blue); stroke-width:2; }
+#tree g { cursor:pointer; }
+#tree circle { fill:var(--paper); stroke:currentColor; stroke-width:1.5; }
+.failure { color:#b91c1c; }
+#tree g text { font:bold 13px var(--mono); text-anchor:middle; fill:currentColor; }
+#tree g:is(:hover,[aria-pressed=true]) circle { stroke:var(--blue); fill:var(--blue); }
+#tree g:is(:hover,[aria-pressed=true]) text { fill:white; }
+.detail { border-block:1px solid; padding:16px 0; }
+.detail strong, #metadata { font:13px var(--mono); }
+.detail p { font:24px/1.25 Georgia,serif; margin:8px 0; white-space:pre-line; }
+#metadata { color:var(--muted); }
+#patch, #downloads button { display:block; color:var(--blue); font-weight:bold; margin-top:10px; }
+assay-label { box-shadow:4px 4px var(--ink); }
+.actions { margin-top:20px; flex-wrap:nowrap; font-size:15px; }
+.actions button:first-child, #tamper { flex:1; }
+.actions button { padding:6px 10px; }
+details { margin-top:12px; font-size:14px; }
+summary { cursor:pointer; font-weight:bold; }
+pre { font:13px/1.5 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; background:#ebe9e2; max-height:42vh; overflow:auto; }
+#drawer { margin:0 0 0 auto; width:min(94%,620px); height:100%; max-height:none; }
+#drawer pre { max-height:60vh; }
+@media (max-width:920px) {
+  #engraving { width:23%; }
+  .mast h1 { font-size:6.8vw; }
+}
+@media (max-width:760px) {
+  .mast { padding-block:30px; }
+  .mast h1 { font-size:clamp(36px,10.8vw,60px); }
+  #engraving { display:none; }
+  nav { gap:20px; }
+  #lab h2 { font-size:21px; }
+  #lab .toolbar b { font-size:14px; }
+  .switch button { padding:7px 10px; }
+  #evidence { max-width:430px; width:100%; margin:auto; }
+}
+@media print {
+  body { background:white; }
+  header, footer, dialog, main > :not(#lab), #lab > :not(.workspace),
+  #lab .workspace > :not(#evidence), #evidence > :not(assay-label) { display:none !important; }
+  #lab .workspace { display:block; }
+  #evidence { width:100mm; margin:12mm auto; }
+  #evidence::before { content:"Assay  /  Fictional café sample"; font:12pt var(--mono); }
+  assay-label { box-shadow:none; margin-top:8px; }
+}

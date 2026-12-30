@@ -5,27 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083 https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://api.openai.com https://generativelanguage.googleapis.com https://api.anthropic.com https://api.groq.com; worker-src 'self'; frame-src 'self' http://127.0.0.1:8081 http://127.0.0.1:8082 http://127.0.0.1:8083; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
   <meta name="referrer" content="no-referrer">
-  <title>Assay — Agent test planner</title>
+  <title>Assay — Agent behavior lab</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lab.css">
   <script type="module" src="site.js"></script>
+  <script type="module" src="lab.js"></script>
 </head>
 <body>
   <header>
     <div class="wrap top">
-      <a href="#planner" class="brand"><img src="mark.svg" width="40" height="36" alt="">Assay</a>
+      <a href="#lab" class="brand"><img src="mark.svg" width="40" height="36" alt="">Assay</a>
       <nav aria-label="Workspace">
-        <a href="#planner" aria-current="location">Test planner</a>
+        <a href="#lab" aria-current="location">Lab</a>
+        <a href="#planner">Planner</a>
         <a href="#assistant">Assistant</a>
       </nav>
       <button class="plain help" id="help"><span aria-hidden="true">?</span> How it works</button>
     </div>
   </header>
   <main class="wrap">
+    <section id="lab" aria-labelledby="lab-heading">
+      <div class="intro mast">
+        <div>
+          <div class="caption">Open Agentic Web &nbsp; / &nbsp; Assay No. 01</div>
+          <h1 id="lab-heading">Agent behavior lab</h1>
+          <p>Inspect a test case, sign the findings and see what breaks the seal.</p>
+        </div>
+        <svg id="engraving" viewBox="0 0 320 154" aria-hidden="true"></svg>
+      </div>
+      <div class="workspace">
+        <div>
+          <div class="list-head"><h2>Evolutionary lineage</h2><span class="caption" id="case-count"></span></div>
+          <div class="toolbar">
+            <b>Example Café <span>· Fictional</span></b>
+            <div class="switch" role="group" aria-label="Sample scenario">
+              <button id="baseline" aria-pressed="true">Baseline</button>
+              <button id="changed" aria-pressed="false">Failures</button>
+            </div>
+          </div>
+          <svg id="tree" role="group" aria-label="Evolutionary lineage tree. Choose a numbered test case."></svg>
+          <div class="detail" aria-live="polite">
+            <div class="toolbar"><b id="case-title"></b><strong id="verdict"></strong></div>
+            <p id="prompt-text"></p>
+            <div id="metadata"></div>
+            <button class="plain" id="patch" hidden>Review .hocon patch →</button>
+          </div>
+          <p class="hint">Select a circle to inspect its prompt. The five seed checks feed the label. Branches show local variations.</p>
+        </div>
+        <aside id="evidence" aria-label="Example report">
+          <assay-label id="nutrition" aria-live="polite"></assay-label>
+          <div class="toolbar actions">
+            <button class="primary" id="sign" disabled>Sign &amp; verify sample</button>
+            <button class="secondary" id="tamper" aria-pressed="false" hidden>Simulate 1-Byte Tamper</button>
+            <button class="secondary" id="print-label">Print</button>
+          </div>
+          <p class="hint" id="sample-state" role="status">Loading sample…</p>
+          <details id="files" hidden><summary>Download evidence</summary><div id="downloads"></div></details>
+        </aside>
+      </div>
+    </section>
     <section id="planner" aria-labelledby="heading">
       <div class="intro">
         <div class="caption">Open Agentic Web &nbsp; / &nbsp; Behavioral testing</div>
-        <h1 id="heading">Build a test plan</h1>
+        <h2 id="heading">Build a test plan</h2>
         <p>Choose which behaviors to check on an agentic website.</p>
       </div>
       <div class="workspace">
@@ -72,9 +115,22 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><a href="#planner">Back to planner ↑</a><a href="agent-terms.json">Publisher terms ↗</a></footer>
+  <footer class="wrap"><a href="#lab">Back to lab ↑</a><a href="agent-terms.json">Publisher terms ↗</a></footer>
+  <dialog id="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title"></h2><p id="scope"></p><pre id="payload"></pre>
+    <div class="choices">
+      <button class="secondary" id="deny" autofocus>Cancel</button>
+      <button class="primary" id="allow">Approve</button>
+    </div>
+  </dialog>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="toolbar"><h2 id="drawer-title">Proposed .hocon patch</h2><button class="plain" id="dismiss" autofocus>Close ×</button></div>
+    <p id="reason"></p><pre id="diff"></pre>
+    <button class="primary" id="save-patch">Download patch</button>
+  </dialog>
   <dialog id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">How it works</h2>
+    <p>The lab runs local detectors on fictional café examples. Choose Failures to inspect a proposed fix, or sign the baseline to test the seal. The signature binds the findings to specific files.</p>
     <p>Select the behaviors you want to review. You can change them here without an API key.</p>
     <p>Choose <b>Export plan</b> to review your selection and download an unsigned JSON file. The file lists the checks and their purpose.</p>
     <p>Planning makes no request to a target website. No report or safety verdict is issued.</p>

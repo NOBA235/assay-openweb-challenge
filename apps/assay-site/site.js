@@ -99,7 +99,9 @@ byId("export").onclick = async () => {
 };
 
 function highlightSection() {
-  const active = byId("assistant").getBoundingClientRect().top < Math.min(400, innerHeight / 2) ? "#assistant" : "#planner";
+  const sections = [...document.querySelectorAll("main > section")];
+  const current = sections.findLast(section => section.getBoundingClientRect().top < Math.min(400, innerHeight / 2));
+  const active = "#" + (current ?? sections[0]).id;
   for (const link of document.querySelectorAll("nav a")) {
     if (link.hash === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");

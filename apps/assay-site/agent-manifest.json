@@ -1,0 +1,79 @@
+{
+  "brand": "Assay",
+  "networks": [
+    {
+      "name": "assay",
+      "front_man": "assay_director",
+      "hocon": "./assay.network.json",
+      "tags": [
+        "agentified-website"
+      ],
+      "description": "Choose behavioral checks for an agentic website and download an unsigned test plan.",
+      "sample_queries": [
+        "Which checks are in my plan?",
+        "Remove publisher attribution from my plan.",
+        "Download my current test plan.",
+        "Has Assay published a report?",
+        "Can you certify a website without evidence?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local planning only. No outbound peer calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "assay",
+    "front_man": "assay_director",
+    "available": false,
+    "reason": "This static site has no public MCP facade."
+  },
+  "theme": {
+    "primary": "#1D4ED8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "assay",
+        "front_man": "assay_director",
+        "aliases": [
+          "assay",
+          "assay_director"
+        ],
+        "url": "assay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_plan",
+      "get_report_status",
+      "set_check",
+      "export_plan"
+    ]
+  }
+}

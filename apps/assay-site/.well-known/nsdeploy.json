@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "assay",
+      "front_man": "assay_director",
+      "aliases": [
+        "assay",
+        "assay_director"
+      ],
+      "url": "assay"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

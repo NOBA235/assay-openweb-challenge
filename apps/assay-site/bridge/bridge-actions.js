@@ -1,0 +1,9 @@
+import { reportStatus } from "../report-status.js";
+
+export function registerActions(actions) {
+  actions.register({
+    ...reportStatus,
+    availability: "bridge",
+    callerOrigins: ["http://127.0.0.1:8081", "http://127.0.0.1:8082", "http://127.0.0.1:8083"],
+  });
+}

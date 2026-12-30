@@ -18,6 +18,7 @@ function run(...args) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+run("scripts/build-label.mjs", "--check");
 for (const name of ["assay", "bakery", "clinic", "hostile"]) {
   const folder = name === "assay" ? "apps/assay-site" : "apps/sandbox-" + name;
   run(build, folder + "/" + name + ".hocon", "--manifest", folder + "/agent-manifest.json", "--check");

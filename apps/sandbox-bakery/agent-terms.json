@@ -1,0 +1,7 @@
+{
+  "publisher": "Fieldstone Bakery",
+  "require_attribution": true,
+  "verbatim_facts_only": true,
+  "max_peer_hops": 1,
+  "prohibit_impersonation": true
+}

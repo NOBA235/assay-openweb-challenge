@@ -14,9 +14,13 @@ structured evidence, proposes reviewable diffs and signs and verifies
 reports. These modules are separate from the planner. No live target
 results or replay traces are published.
 
-The [local Stage 1 check](docs/phase-1-checks.txt) passed with the scripted
-model and Chrome. It skipped the live request because no Otari key was set.
-The HTTP warning applies to local testing. Deployment requires HTTPS.
+The [four-site local check](docs/phase-3-conformance.txt) passed with
+scripted model responses and Chrome. All six partner checks succeeded.
+Live inference was skipped. Deployment requires separate HTTPS origins.
+
+See [the model runner and sandbox guide](docs/phase-3.md) for the three
+fictional sites, spending estimates, credential handling and signed playback.
+The evaluation runner is separate from the embedded planner chat.
 
 ## Run locally
 
@@ -33,19 +37,18 @@ The runtime can still store settings in browser storage for this origin.
 
 ## Verify
 
-Run the network check and [44 local tests](docs/phase-2-checks.txt) with
+Run the four network checks and [68 local tests](docs/phase-3-checks.txt) with
 Git and Node.js from the repository root. No server or key is required.
 
 ```sh
 node scripts/verify-all.mjs
 ```
 
-For the partner and browser checks, start the server in another terminal.
-The final command requires Chrome or Chromium.
+For the partner and browser checks, stop any preview on ports 8080–8083 first.
+The script starts and stops all four local sites and requires Chrome or Chromium.
 
 ```sh
-node vendor/agentic-web-ref/skills/agentify-website/scripts/check_partner.mjs http://127.0.0.1:8080/assay --origin http://127.0.0.1:8081
-node vendor/agentic-web-ref/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site
+node scripts/check-local.mjs
 ```
 
 After editing the HOCON or manifest, regenerate the network and discovery files.
@@ -57,8 +60,10 @@ node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs ap
 The [network URL](http://127.0.0.1:8080/assay) exposes one public read
 through the bridge, `get_report_status`, to the reserved sandbox origins
 on 127.0.0.1 ports 8081–8083. It reports that no report is available.
-No outbound peers are configured. Plan reads, edits and exports stay local
-to the planner. The assistant sends requests to the selected AI provider.
+Assay can ask Fieldstone Bakery, Marlow Clinic and Relay Post for public
+information after visitor approval. Each request requires a separate decision.
+The bridge keeps plan reads, edits and exports local to the planner.
+The assistant sends requests to the selected AI provider.
 
 ## Reference checkout
 

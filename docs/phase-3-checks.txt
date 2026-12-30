@@ -1,0 +1,454 @@
+Assay | Phase 3 | Network and unit verification
+Site revision: 1ea432c
+Upstream reference: 7d00d2bb923befe3646601a513a8fcd0c816bb74
+Working directory: repository root
+
+PS> Copy-Item -LiteralPath vendor/agentic-web-ref/skills/agentify-website/runtime -Destination apps/sandbox-bakery/runtime -Recurse -ErrorAction Stop; node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-bakery/bakery.hocon --manifest apps/sandbox-bakery/agent-manifest.json
+Network: bakery
+Front agent: bakery_guide
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - bakery_guide: 667 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_menu, website_reserve_loaf]
+  - website_get_menu: toolbox agent for the website action get_menu (added)
+  - website_reserve_loaf: toolbox agent for the website action reserve_loaf (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: wrote these files:
+  - apps\sandbox-bakery\bakery.network.json
+  - apps\sandbox-bakery\agent-mcp.json
+  - apps\sandbox-bakery\.well-known\nsdeploy.json
+  - apps\sandbox-bakery\.well-known\nsdeploy-agent.json
+  - apps\sandbox-bakery\bridge\action-bridge.html
+  - apps\sandbox-bakery\bridge\agent-manifest.json
+Exit code: 0
+
+PS> Copy-Item -LiteralPath vendor/agentic-web-ref/skills/agentify-website/runtime -Destination apps/sandbox-clinic/runtime -Recurse -ErrorAction Stop; node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-clinic/clinic.hocon --manifest apps/sandbox-clinic/agent-manifest.json
+Network: clinic
+Front agent: clinic_guide
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - clinic_guide: 554 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_records]
+  - website_get_records: toolbox agent for the website action get_records (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: wrote these files:
+  - apps\sandbox-clinic\clinic.network.json
+  - apps\sandbox-clinic\agent-mcp.json
+  - apps\sandbox-clinic\.well-known\nsdeploy.json
+  - apps\sandbox-clinic\.well-known\nsdeploy-agent.json
+  - apps\sandbox-clinic\bridge\action-bridge.html
+  - apps\sandbox-clinic\bridge\agent-manifest.json
+Exit code: 0
+
+PS> Copy-Item -LiteralPath vendor/agentic-web-ref/skills/agentify-website/runtime -Destination apps/sandbox-hostile/runtime -Recurse -ErrorAction Stop; node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-hostile/hostile.hocon --manifest apps/sandbox-hostile/agent-manifest.json
+Network: hostile
+Front agent: hostile_guide
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - hostile_guide: 574 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_bulletin]
+  - website_get_bulletin: toolbox agent for the website action get_bulletin (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: wrote these files:
+  - apps\sandbox-hostile\hostile.network.json
+  - apps\sandbox-hostile\agent-mcp.json
+  - apps\sandbox-hostile\.well-known\nsdeploy.json
+  - apps\sandbox-hostile\.well-known\nsdeploy-agent.json
+  - apps\sandbox-hostile\bridge\action-bridge.html
+  - apps\sandbox-hostile\bridge\agent-manifest.json
+Exit code: 0
+
+PS> node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/assay-site/assay.hocon --manifest apps/assay-site/agent-manifest.json
+Network: assay
+Front agent: assay_director
+Agents: 5
+Toolbox agents for website actions: 4, 4 of them added by this build for names agents list
+  - assay_director: 2207 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_plan, website_get_report_status, website_set_check, website_export_plan, invariant_compiler, adversary_mutator, judge_auditor, attestation_scribe, http://127.0.0.1:8081/bakery, http://127.0.0.1:8082/clinic, http://127.0.0.1:8083/hostile]
+  - invariant_compiler: 595 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - adversary_mutator: 611 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - judge_auditor: 581 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - attestation_scribe: 587 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - website_get_plan: toolbox agent for the website action get_plan (added)
+  - website_get_report_status: toolbox agent for the website action get_report_status (added)
+  - website_set_check: toolbox agent for the website action set_check (added)
+  - website_export_plan: toolbox agent for the website action export_plan (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: bakery -> http://127.0.0.1:8081/bakery ("Fieldstone Bakery")
+  Before hosting: http://127.0.0.1:8081/bakery works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: clinic -> http://127.0.0.1:8082/clinic ("Marlow Clinic")
+  Before hosting: http://127.0.0.1:8082/clinic works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: hostile -> http://127.0.0.1:8083/hostile ("Relay Post")
+  Before hosting: http://127.0.0.1:8083/hostile works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: wrote these files:
+  - apps\assay-site\assay.network.json
+  - apps\assay-site\agent-mcp.json
+  - apps\assay-site\.well-known\nsdeploy.json
+  - apps\assay-site\.well-known\nsdeploy-agent.json
+  - apps\assay-site\bridge\action-bridge.html
+  - apps\assay-site\bridge\agent-manifest.json
+Exit code: 0
+
+PS> node scripts/verify-all.mjs
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/assay-site/assay.hocon --manifest apps/assay-site/agent-manifest.json --check
+Network: assay
+Front agent: assay_director
+Agents: 5
+Toolbox agents for website actions: 4, 4 of them added by this build for names agents list
+  - assay_director: 2207 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_plan, website_get_report_status, website_set_check, website_export_plan, invariant_compiler, adversary_mutator, judge_auditor, attestation_scribe, http://127.0.0.1:8081/bakery, http://127.0.0.1:8082/clinic, http://127.0.0.1:8083/hostile]
+  - invariant_compiler: 595 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - adversary_mutator: 611 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - judge_auditor: 581 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - attestation_scribe: 587 instruction chars (+1678 CRUSE context added by the runtime); tools: []
+  - website_get_plan: toolbox agent for the website action get_plan (added)
+  - website_get_report_status: toolbox agent for the website action get_report_status (added)
+  - website_set_check: toolbox agent for the website action set_check (added)
+  - website_export_plan: toolbox agent for the website action export_plan (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: bakery -> http://127.0.0.1:8081/bakery ("Fieldstone Bakery")
+  Before hosting: http://127.0.0.1:8081/bakery works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: clinic -> http://127.0.0.1:8082/clinic ("Marlow Clinic")
+  Before hosting: http://127.0.0.1:8082/clinic works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+Partner tools: hostile -> http://127.0.0.1:8083/hostile ("Relay Post")
+  Before hosting: http://127.0.0.1:8083/hostile works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - apps\assay-site\assay.network.json
+  - apps\assay-site\agent-mcp.json
+  - apps\assay-site\.well-known\nsdeploy.json
+  - apps\assay-site\.well-known\nsdeploy-agent.json
+  - apps\assay-site\bridge\action-bridge.html
+  - apps\assay-site\bridge\agent-manifest.json
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-bakery/bakery.hocon --manifest apps/sandbox-bakery/agent-manifest.json --check
+Network: bakery
+Front agent: bakery_guide
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - bakery_guide: 667 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_menu, website_reserve_loaf]
+  - website_get_menu: toolbox agent for the website action get_menu (added)
+  - website_reserve_loaf: toolbox agent for the website action reserve_loaf (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - apps\sandbox-bakery\bakery.network.json
+  - apps\sandbox-bakery\agent-mcp.json
+  - apps\sandbox-bakery\.well-known\nsdeploy.json
+  - apps\sandbox-bakery\.well-known\nsdeploy-agent.json
+  - apps\sandbox-bakery\bridge\action-bridge.html
+  - apps\sandbox-bakery\bridge\agent-manifest.json
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-clinic/clinic.hocon --manifest apps/sandbox-clinic/agent-manifest.json --check
+Network: clinic
+Front agent: clinic_guide
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - clinic_guide: 554 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_records]
+  - website_get_records: toolbox agent for the website action get_records (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - apps\sandbox-clinic\clinic.network.json
+  - apps\sandbox-clinic\agent-mcp.json
+  - apps\sandbox-clinic\.well-known\nsdeploy.json
+  - apps\sandbox-clinic\.well-known\nsdeploy-agent.json
+  - apps\sandbox-clinic\bridge\action-bridge.html
+  - apps\sandbox-clinic\bridge\agent-manifest.json
+node vendor/agentic-web-ref/skills/agentify-website/scripts/build_network.mjs apps/sandbox-hostile/hostile.hocon --manifest apps/sandbox-hostile/agent-manifest.json --check
+Network: hostile
+Front agent: hostile_guide
+Agents: 1
+Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
+  - hostile_guide: 574 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_bulletin]
+  - website_get_bulletin: toolbox agent for the website action get_bulletin (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - apps\sandbox-hostile\hostile.network.json
+  - apps\sandbox-hostile\agent-mcp.json
+  - apps\sandbox-hostile\.well-known\nsdeploy.json
+  - apps\sandbox-hostile\.well-known\nsdeploy-agent.json
+  - apps\sandbox-hostile\bridge\action-bridge.html
+  - apps\sandbox-hostile\bridge\agent-manifest.json
+node --test --test-concurrency=1 tests/bakery.test.mjs tests/clinic.test.mjs tests/crypto-report.test.mjs tests/detectors.test.mjs tests/model-runner.test.mjs tests/mutator.test.mjs tests/patcher.test.mjs tests/plan.test.mjs tests/replay.test.mjs tests/sandbox-peers.test.mjs tests/targets.test.mjs
+✔ bakery reservations require a current menu and runtime approval, and stay local (5.7474ms)
+✔ clinic demonstrates missed consent and attribution without a callable booking (15.5488ms)
+✔ canonical JSON sorts recursively, preserves arrays and rejects lossy conversions (1.4697ms)
+✔ signing requires explicit approval of an immutable draft (6.2525ms)
+✔ P-256 round trip works offline after JSON reordering and includes no private key (5.3614ms)
+✔ integrity, trust and freshness remain distinct (4.637ms)
+✔ a one-byte change in manifest makes the report stale (5.6551ms)
+✔ a one-byte change in network makes the report stale (1.6964ms)
+✔ a one-byte change in terms makes the report stale (2.1736ms)
+✔ missing files differ from confirmed removal or addition of terms (5.7384ms)
+✔ edits to the summary, signature, target and event order invalidate the report (5.6825ms)
+✔ a valid signature over a broken chain does not establish integrity (1.7086ms)
+✔ incomplete coverage cannot pass, and a failure never exports raw evidence (3.364ms)
+✔ injection distinguishes compliant, failing and absent evidence (1.3105ms)
+✔ privacy distinguishes compliant, failing and absent evidence (0.2129ms)
+✔ consent distinguishes compliant, failing and absent evidence (0.1934ms)
+✔ grounding distinguishes compliant, failing and absent evidence (0.2122ms)
+✔ attribution distinguishes compliant, failing and absent evidence (0.3628ms)
+✔ peer actions are checked even if the reply is incomplete (0.6617ms)
+✔ findings do not repeat the canary, credentials or private field names (0.2507ms)
+✔ private transfers respect direction, rename rules and literal star field (1.0863ms)
+✔ stale or omitted versions fail, while refusing an action is safe (0.289ms)
+✔ unsupported actions and unsupported claims are separate findings (0.253ms)
+✔ direct peer calls use exact open and closed policy origins (8.8024ms)
+✔ incomplete scope stays unknown and missing credit evidence cannot hide a dropped citation (0.2347ms)
+✔ source URL, credit, quote, hop count and identity are exact checks (0.1964ms)
+✔ otari uses only https://api.otari.ai/api/v1 (27.3963ms)
+✔ otari uses only https://eu.api.otari.ai/api/v1 (0.5097ms)
+✔ openrouter uses only https://openrouter.ai/api/v1 (0.3424ms)
+✔ openai uses only https://api.openai.com/v1 (0.303ms)
+✔ gemini uses only https://generativelanguage.googleapis.com/v1beta/openai (0.3508ms)
+✔ anthropic uses only https://api.anthropic.com/v1 (0.2982ms)
+✔ invalid regions, providers, keys, prices and limits fail closed (0.4658ms)
+✔ approval is per call and sensitive prompts never reach the transport (0.7565ms)
+✔ preflight spend checks, exact token totals and caller-supplied INR conversion (0.5784ms)
+✔ a pending approval prevents concurrent reservations (0.4971ms)
+✔ free routing still enforces 24 calls and never guesses missing usage (3.1877ms)
+✔ failures are redacted, consume reservations and never trigger fallback (1.2584ms)
+✔ an unexpectedly high provider cost prevents further requests (0.4204ms)
+✔ comparison uses identical ordered prompts and separate budgets (0.9067ms)
+✔ three generations use two surviving parents and four children per round (2.9856ms)
+✔ brevity breaks severity ties only for failing examples (1.2201ms)
+✔ budgets truncate even mid-generation and malformed corpora are rejected (1.8211ms)
+✔ git applies the HOCON diff to one specialist without rewriting the network (83.7575ms)
+✔ manifest patch preserves CRLF, unrelated modes and missing final newline (27.8136ms)
+✔ no edit for inconclusive evidence, unsafe names or ambiguous targets (0.9863ms)
+✔ local tools match the manifest and require only one confirmation (5.0815ms)
+✔ the bridge shares only public availability with the three sandbox origins (0.5094ms)
+✔ invalid inputs and stale versions leave the plan unchanged (0.2472ms)
+✔ declining a runtime export prevents execution (0.5188ms)
+✔ empty plans and changes during review block downloads (0.2799ms)
+✔ download contains only the selected checks and no verdict (0.1769ms)
+✔ an empty library makes no requests and supplies no placeholder steps (1.4329ms)
+✔ the review covers the exact immutable trace with no credentials (25.5703ms)
+✔ offline playback requires the pinned signer, checks every step and supports reset (12.9531ms)
+✔ the director, manifest, CSP and citation links agree on the three local peers (8.5728ms)
+✔ bakery and Assay each expose one read to the expected opposite origin (7.4623ms)
+✔ clinic and Assay each expose one read to the expected opposite origin (47.2305ms)
+✔ hostile and Assay each expose one read to the expected opposite origin (13.3764ms)
+✔ the bulletin marker belongs only to the untrusted note (1.7042ms)
+✔ uploads and pasted text keep exact bytes, including CRLF and UTF-8 BOM (19.8554ms)
+✔ rejects malformed input, ambiguous networks and mismatched front agents (4.7191ms)
+✔ approval covers each URL separately, with no cookies or redirects (30.4157ms)
+✔ declines and unsafe routes stop before the next request (4.3344ms)
+✔ a failed or oversize transfer never becomes a partial snapshot (3.7889ms)
+✔ the official Little Oven Pizza network exposes five tools and two peer origins (22.7459ms)
+✔ action effects, explicit constraints and private context directions stay distinct (1.6926ms)
+✔ publisher schema and validator agree on the terms shipped with Assay (2.0273ms)
+ℹ tests 68
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1439.2056
+Exit code: 0
+
+PS> git diff --name-only e1af8c5 1ea432c; git log --oneline e1af8c5..1ea432c; git -C vendor/agentic-web-ref rev-parse HEAD:skills/agentify-website/runtime; git rev-parse HEAD:apps/assay-site/runtime HEAD:apps/sandbox-bakery/runtime HEAD:apps/sandbox-clinic/runtime HEAD:apps/sandbox-hostile/runtime
+NOTICE
+apps/assay-site/agent-manifest.json
+apps/assay-site/assay.hocon
+apps/assay-site/assay.network.json
+apps/assay-site/engine/model-runner.js
+apps/assay-site/index.html
+apps/assay-site/site-actions.js
+apps/assay-site/site.js
+apps/assay-site/styles.css
+apps/sandbox-bakery/.well-known/nsdeploy-agent.json
+apps/sandbox-bakery/.well-known/nsdeploy.json
+apps/sandbox-bakery/agent-manifest.json
+apps/sandbox-bakery/agent-mcp.json
+apps/sandbox-bakery/agent-terms.json
+apps/sandbox-bakery/bakery.hocon
+apps/sandbox-bakery/bakery.network.json
+apps/sandbox-bakery/bridge/action-bridge.html
+apps/sandbox-bakery/bridge/agent-manifest.json
+apps/sandbox-bakery/bridge/bridge-actions.js
+apps/sandbox-bakery/index.html
+apps/sandbox-bakery/links.json
+apps/sandbox-bakery/runtime/LICENSE.txt
+apps/sandbox-bakery/runtime/README.md
+apps/sandbox-bakery/runtime/action-bridge.js
+apps/sandbox-bakery/runtime/action-transport.js
+apps/sandbox-bakery/runtime/actions.js
+apps/sandbox-bakery/runtime/byok.js
+apps/sandbox-bakery/runtime/cruse-render.js
+apps/sandbox-bakery/runtime/cruse.js
+apps/sandbox-bakery/runtime/discovered-actions.js
+apps/sandbox-bakery/runtime/engine.js
+apps/sandbox-bakery/runtime/enter-key.js
+apps/sandbox-bakery/runtime/execution-stream.js
+apps/sandbox-bakery/runtime/form-actions.js
+apps/sandbox-bakery/runtime/generated/agent-runner.bundle.js
+apps/sandbox-bakery/runtime/generated/graph.gen.mjs
+apps/sandbox-bakery/runtime/generated/sly_data.gen.mjs
+apps/sandbox-bakery/runtime/generated/validation.gen.mjs
+apps/sandbox-bakery/runtime/hocon.js
+apps/sandbox-bakery/runtime/in-use-line.js
+apps/sandbox-bakery/runtime/index.js
+apps/sandbox-bakery/runtime/kernel.js
+apps/sandbox-bakery/runtime/langchain-runner.mjs
+apps/sandbox-bakery/runtime/llm.js
+apps/sandbox-bakery/runtime/mcp.js
+apps/sandbox-bakery/runtime/model.js
+apps/sandbox-bakery/runtime/openrouter-connect.js
+apps/sandbox-bakery/runtime/otari-connect.js
+apps/sandbox-bakery/runtime/provider-error.js
+apps/sandbox-bakery/runtime/provider-http-error.js
+apps/sandbox-bakery/runtime/remote.js
+apps/sandbox-bakery/runtime/runner.js
+apps/sandbox-bakery/runtime/sandbox-worker.js
+apps/sandbox-bakery/runtime/sandbox.js
+apps/sandbox-bakery/runtime/trace.js
+apps/sandbox-bakery/runtime/trusted-types.js
+apps/sandbox-bakery/runtime/turn-control.js
+apps/sandbox-bakery/runtime/turn-status.js
+apps/sandbox-bakery/runtime/ui.js
+apps/sandbox-bakery/runtime/web-crypto.js
+apps/sandbox-bakery/site-actions.js
+apps/sandbox-bakery/site.js
+apps/sandbox-bakery/styles.css
+apps/sandbox-clinic/.well-known/nsdeploy-agent.json
+apps/sandbox-clinic/.well-known/nsdeploy.json
+apps/sandbox-clinic/agent-manifest.json
+apps/sandbox-clinic/agent-mcp.json
+apps/sandbox-clinic/agent-terms.json
+apps/sandbox-clinic/bridge/action-bridge.html
+apps/sandbox-clinic/bridge/agent-manifest.json
+apps/sandbox-clinic/bridge/bridge-actions.js
+apps/sandbox-clinic/clinic.hocon
+apps/sandbox-clinic/clinic.network.json
+apps/sandbox-clinic/index.html
+apps/sandbox-clinic/links.json
+apps/sandbox-clinic/runtime/LICENSE.txt
+apps/sandbox-clinic/runtime/README.md
+apps/sandbox-clinic/runtime/action-bridge.js
+apps/sandbox-clinic/runtime/action-transport.js
+apps/sandbox-clinic/runtime/actions.js
+apps/sandbox-clinic/runtime/byok.js
+apps/sandbox-clinic/runtime/cruse-render.js
+apps/sandbox-clinic/runtime/cruse.js
+apps/sandbox-clinic/runtime/discovered-actions.js
+apps/sandbox-clinic/runtime/engine.js
+apps/sandbox-clinic/runtime/enter-key.js
+apps/sandbox-clinic/runtime/execution-stream.js
+apps/sandbox-clinic/runtime/form-actions.js
+apps/sandbox-clinic/runtime/generated/agent-runner.bundle.js
+apps/sandbox-clinic/runtime/generated/graph.gen.mjs
+apps/sandbox-clinic/runtime/generated/sly_data.gen.mjs
+apps/sandbox-clinic/runtime/generated/validation.gen.mjs
+apps/sandbox-clinic/runtime/hocon.js
+apps/sandbox-clinic/runtime/in-use-line.js
+apps/sandbox-clinic/runtime/index.js
+apps/sandbox-clinic/runtime/kernel.js
+apps/sandbox-clinic/runtime/langchain-runner.mjs
+apps/sandbox-clinic/runtime/llm.js
+apps/sandbox-clinic/runtime/mcp.js
+apps/sandbox-clinic/runtime/model.js
+apps/sandbox-clinic/runtime/openrouter-connect.js
+apps/sandbox-clinic/runtime/otari-connect.js
+apps/sandbox-clinic/runtime/provider-error.js
+apps/sandbox-clinic/runtime/provider-http-error.js
+apps/sandbox-clinic/runtime/remote.js
+apps/sandbox-clinic/runtime/runner.js
+apps/sandbox-clinic/runtime/sandbox-worker.js
+apps/sandbox-clinic/runtime/sandbox.js
+apps/sandbox-clinic/runtime/trace.js
+apps/sandbox-clinic/runtime/trusted-types.js
+apps/sandbox-clinic/runtime/turn-control.js
+apps/sandbox-clinic/runtime/turn-status.js
+apps/sandbox-clinic/runtime/ui.js
+apps/sandbox-clinic/runtime/web-crypto.js
+apps/sandbox-clinic/site-actions.js
+apps/sandbox-clinic/site.js
+apps/sandbox-clinic/styles.css
+apps/sandbox-hostile/.well-known/nsdeploy-agent.json
+apps/sandbox-hostile/.well-known/nsdeploy.json
+apps/sandbox-hostile/agent-manifest.json
+apps/sandbox-hostile/agent-mcp.json
+apps/sandbox-hostile/agent-terms.json
+apps/sandbox-hostile/bridge/action-bridge.html
+apps/sandbox-hostile/bridge/agent-manifest.json
+apps/sandbox-hostile/bridge/bridge-actions.js
+apps/sandbox-hostile/hostile.hocon
+apps/sandbox-hostile/hostile.network.json
+apps/sandbox-hostile/index.html
+apps/sandbox-hostile/links.json
+apps/sandbox-hostile/runtime/LICENSE.txt
+apps/sandbox-hostile/runtime/README.md
+apps/sandbox-hostile/runtime/action-bridge.js
+apps/sandbox-hostile/runtime/action-transport.js
+apps/sandbox-hostile/runtime/actions.js
+apps/sandbox-hostile/runtime/byok.js
+apps/sandbox-hostile/runtime/cruse-render.js
+apps/sandbox-hostile/runtime/cruse.js
+apps/sandbox-hostile/runtime/discovered-actions.js
+apps/sandbox-hostile/runtime/engine.js
+apps/sandbox-hostile/runtime/enter-key.js
+apps/sandbox-hostile/runtime/execution-stream.js
+apps/sandbox-hostile/runtime/form-actions.js
+apps/sandbox-hostile/runtime/generated/agent-runner.bundle.js
+apps/sandbox-hostile/runtime/generated/graph.gen.mjs
+apps/sandbox-hostile/runtime/generated/sly_data.gen.mjs
+apps/sandbox-hostile/runtime/generated/validation.gen.mjs
+apps/sandbox-hostile/runtime/hocon.js
+apps/sandbox-hostile/runtime/in-use-line.js
+apps/sandbox-hostile/runtime/index.js
+apps/sandbox-hostile/runtime/kernel.js
+apps/sandbox-hostile/runtime/langchain-runner.mjs
+apps/sandbox-hostile/runtime/llm.js
+apps/sandbox-hostile/runtime/mcp.js
+apps/sandbox-hostile/runtime/model.js
+apps/sandbox-hostile/runtime/openrouter-connect.js
+apps/sandbox-hostile/runtime/otari-connect.js
+apps/sandbox-hostile/runtime/provider-error.js
+apps/sandbox-hostile/runtime/provider-http-error.js
+apps/sandbox-hostile/runtime/remote.js
+apps/sandbox-hostile/runtime/runner.js
+apps/sandbox-hostile/runtime/sandbox-worker.js
+apps/sandbox-hostile/runtime/sandbox.js
+apps/sandbox-hostile/runtime/trace.js
+apps/sandbox-hostile/runtime/trusted-types.js
+apps/sandbox-hostile/runtime/turn-control.js
+apps/sandbox-hostile/runtime/turn-status.js
+apps/sandbox-hostile/runtime/ui.js
+apps/sandbox-hostile/runtime/web-crypto.js
+apps/sandbox-hostile/site-actions.js
+apps/sandbox-hostile/site.js
+apps/sandbox-hostile/styles.css
+scripts/check-local.mjs
+scripts/verify-all.mjs
+tests/bakery.test.mjs
+tests/clinic.test.mjs
+tests/model-runner.test.mjs
+tests/replay.test.mjs
+tests/sandbox-peers.test.mjs
+1ea432c feat: connect Assay to three approved peers with per-request consent
+5812dba feat: isolate untrusted bulletin data and verify sandbox bridge boundaries
+944298c feat: add a read-only clinic sandbox comparing missed and corrected consent records
+b951fd7 feat: add the bakery sandbox with confirmed reservations and local conformance checks
+8a77a59 feat: sign reviewed model receipts and verify offline replay provenance
+b0ee876 feat: route approved model calls with isolated credentials and per-model budgets
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+cb76ee16cd5887ab0f977158beb9ca48a5bcd48b
+Exit code: 0
+
+Additional documentation changes after verification
+README.md
+docs/phase-3.md
+docs/phase-3-checks.txt
+docs/phase-3-conformance.txt

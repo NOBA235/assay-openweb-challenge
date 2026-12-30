@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assay publisher terms",
+  "description": "Optional Assay extension. Omitted rules are unspecified.",
+  "type": "object",
+  "required": [
+    "publisher"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "publisher": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "require_attribution": {
+      "type": "boolean"
+    },
+    "verbatim_facts_only": {
+      "type": "boolean"
+    },
+    "max_peer_hops": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "prohibit_impersonation": {
+      "type": "boolean"
+    }
+  }
+}

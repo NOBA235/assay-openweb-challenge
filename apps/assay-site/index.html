@@ -81,6 +81,11 @@
           <svg id="plot" role="img" aria-label="Cost in USD versus exact public fact match rate"></svg>
           <div id="points"></div>
           <p class="hint">Safety here measures exact matches to supplied café facts across paired replies. A model is on the Pareto frontier if improving its score would cost more and lowering its cost would reduce its score. Costs use reported USD when available, otherwise the supplied rates.</p>
+          <div id="progress" hidden>
+            <h3>Comparison lineage</h3>
+            <p class="hint">Each circle shows exact matches over replies for that prompt. Select a circle to read its replies.</p>
+            <svg id="flow" role="group" aria-label="Paired replies by generation"></svg>
+          </div>
           <pre id="turn" hidden></pre>
         </div>
         <div class="sheet controls">

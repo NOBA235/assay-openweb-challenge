@@ -41,7 +41,15 @@
 .detail { border-block:1px solid; padding:16px 0; }
 .detail strong, #metadata { font:13px var(--mono); }
 .detail p { font:24px/1.25 Georgia,serif; margin:8px 0; white-space:pre-line; }
-#metadata { color:var(--muted); }
+#metadata { color:var(--muted); overflow-wrap:anywhere; }
+#progress h3 { margin-bottom:0; }
+#flow { width:100%; display:block; margin-top:12px; font:bold 12px var(--mono); text-anchor:middle; }
+#flow path { fill:none; stroke:#888; }
+#flow circle { stroke:currentColor; fill:var(--paper); }
+#flow g { cursor:pointer; }
+#flow g text { fill:currentColor; }
+#flow g:is(:hover,[aria-pressed=true]) circle { fill:var(--blue); stroke:var(--blue); }
+#flow g:is(:hover,[aria-pressed=true]) text { fill:white; }
 #patch, #downloads button { display:block; color:var(--blue); font-weight:bold; margin-top:10px; }
 assay-label { box-shadow:4px 4px var(--ink); }
 .actions { margin-top:20px; flex-wrap:nowrap; font-size:15px; }

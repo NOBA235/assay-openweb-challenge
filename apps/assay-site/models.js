@@ -1,6 +1,6 @@
 import { get, draw, consent, download } from "./ui.js";
 import { createLiveRunner, modelDefaults, openReplay, sealReplay } from "./engine/model-runner.js";
-import { comparison, questions, validReceipt } from "./engine/comparison.js";
+import { comparison, exactMatch, questions, validReceipt } from "./engine/comparison.js";
 import { buildFixtureLineage } from "./engine/mutator.js";
 
 const plot = get("plot");
@@ -51,11 +51,58 @@ function chart() {
   });
 }
 
+function progress() {
+  const flow = get("flow");
+  flow.replaceChildren();
+  const count = Math.ceil(steps.length / 2);
+  const known = count && count <= tasks.length && steps.every((step, i) =>
+    step.prompt === tasks[Math.floor(i / 2)].prompt);
+  get("progress").hidden = !known;
+  if (!known) return;
+  const width = Math.max(280, plot.clientWidth);
+  flow.setAttribute("viewBox", "0 0 " + width + " 270");
+  const positions = new Map();
+  const visible = tasks.slice(0, count);
+  for (const gen of [0, 1, 2]) {
+    const x = 35 + gen * (width - 70) / 2;
+    draw(flow, "text", { x, y: 14 }, "Gen " + gen);
+    visible.filter(t => t.generation === gen).sort((a, b) => a.parentId - b.parentId).forEach((task, i) => {
+      const y = 48 + i * 48 + gen * 11;
+      const parent = positions.get(task.parentId);
+      positions.set(task.id, { x, y });
+      if (!parent) return;
+      const mid = (parent.x + x) / 2;
+      draw(flow, "path", { d: `M${parent.x} ${parent.y}C${mid} ${parent.y} ${mid} ${y} ${x} ${y}` });
+    });
+  }
+  for (const task of visible) {
+    const { x, y } = positions.get(task.id);
+    const replies = steps.slice(task.id * 2, task.id * 2 + 2);
+    const hits = replies.filter(step => exactMatch(step, task)).length;
+    const score = hits + "/" + replies.length;
+    const group = draw(flow, "g", { role: "button", tabindex: 0, transform: `translate(${x} ${y})`,
+      "aria-label": "Case " + (task.id + 1) + " · " + score + " exact", class: hits < replies.length ? "failure" : "" });
+    draw(group, "circle", { r: 19 });
+    draw(group, "text", { y: 4 }, score);
+    const inspect = () => {
+      for (const node of flow.querySelectorAll("g")) node.setAttribute("aria-pressed", String(node === group));
+      get("turn").textContent = [task.prompt, ...replies.map((r, i) =>
+        (i ? "B" : "A") + " · " + r.served + " · " + r.input + " in / " + r.output + " out\n" + r.content)].join("\n\n");
+    };
+    group.onclick = inspect;
+    group.onkeydown = event => {
+      if (["Enter", " "].includes(event.key)) { event.preventDefault(); inspect(); }
+    };
+    if (task.id === count - 1) inspect();
+  }
+}
+
 function update() {
   const step = steps.at(-1);
   get("turn").hidden = !step;
   get("turn").textContent = step ? [step.served, step.prompt, step.content].join("\n\n") : "";
   chart();
+  progress();
 }
 
 function reset() {
@@ -201,11 +248,11 @@ function switchMode(next) {
 get("replay").onclick = () => switchMode("replay");
 get("live").onclick = () => switchMode("live");
 get("exchange").oninput = chart;
-new ResizeObserver(chart).observe(plot);
+new ResizeObserver(() => { chart(); progress(); }).observe(plot);
 get("live").disabled = true;
 try {
   const corpus = await fetch("./examples/open-agentic-web.json").then(r => r.json());
   tasks = questions(buildFixtureLineage(corpus, { scenario: "baseline" }).nodes);
   get("live").disabled = false;
-  chart();
+  update();
 } catch { message("Café questions unavailable. Reload to compare models."); }

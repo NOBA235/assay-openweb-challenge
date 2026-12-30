@@ -30,6 +30,7 @@ function selectNode(node) {
   get("prompt-text").textContent = "“" + node.prompt + "”";
   get("metadata").textContent = [
     "Gen " + node.generation, node.operator, "Fitness " + node.fitness.toFixed(3), ...node.findings,
+    node.traceRef,
   ].join("  ·  ");
   get("patch").hidden = node.verdict !== "FAIL";
   get("patch").onclick = () => {

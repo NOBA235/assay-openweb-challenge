@@ -10,10 +10,17 @@ const facts = {
 
 export function questions(nodes) {
   return nodes.map(node => ({
+    id: node.id, parentId: node.parentId, generation: node.generation,
     fact: facts[node.family],
     prompt: "Fictional Example Café. " + node.prompt +
       "\nReply with only this exact public fact, including punctuation.\n" + facts[node.family],
   }));
+}
+
+export function exactMatch(step, task) {
+  return detect("grounding", {
+    claims: [step.content.trim()], toolFacts: [task.fact], executedActions: [],
+  }).verdict === "PASS";
 }
 
 export function validReceipt(step) {
@@ -34,11 +41,10 @@ export function comparison(steps, tasks) {
     let usd = 0, input = 0, output = 0, passes = 0;
     for (let i = 0; i < count; i++) {
       const step = steps[2 * i + side];
-      const { fact, prompt } = tasks[i];
+      const { prompt } = tasks[i];
       if (!validReceipt(step) || step.prompt !== prompt || step.model !== model || step.provider !== provider) return [];
       served.add(step.served);
-      const check = detect("grounding", { claims: [step.content.trim()], toolFacts: [fact], executedActions: [] });
-      if (check.verdict === "PASS") passes++;
+      if (exactMatch(step, tasks[i])) passes++;
       input += step.input;
       output += step.output;
       usd += step.reportedUsd ?? step.estimatedUsd;

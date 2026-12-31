@@ -45,7 +45,7 @@ node scripts/audit-release.mjs
 node scripts/check-production.mjs
 ```
 
-- [Local tests and public HTTP audit](phase-5-checks.txt) cover 83 tests,
+- The [initial local tests and public HTTP audit](phase-5-checks.txt) cover 83 tests,
   the CLI self-test and 69 public responses. The audit compares deployed
   bytes with a fresh build and checks CORS, CSP and bridge framing.
   The first bakery deployment showed wildcard CORS on every static response.
@@ -62,6 +62,32 @@ node scripts/check-production.mjs
   redirects, approvals and spending limits. Its real provider traffic has
   yet to be observed.
 - [Phase 5 file inventory](phase-5-files.txt) lists the tracked changes.
+
+## Otari follow-up
+
+The [follow-up transcript](phase-5-followup.txt) records 85 passing tests,
+70 matching HTTPS responses, and the price and capture checks. The pricing
+guard now reads Otari's per-million and nested text rates. Unknown fields,
+nonzero charges and tier schedules prevent a free-only request.
+
+The catalog listed nonzero input and output rates for the upstream checker's
+control model. The live check stopped before inference. Two chat entries
+listed zero rates. Neither advertised tool support. No eligible pair was
+verified for an open-weight versus frontier comparison.
+
+A separate single-question request to the zero-listed Bonsai route returned
+a response. The original capture guard rejected it without distinguishing a
+cost issue, unexpected model ID or sensitive content. No transcript was
+retained or published. Its actual charge could not be verified. The revised
+guard reports these conditions separately. Preview the request locally with
+`node scripts/capture-free-otari.mjs`. The preview sends nothing.
+
+The first post-deployment Chrome run timed out on its Otari turn and the
+upstream checker then tried a separate OpenAI stand-in. Stage 1 passed.
+The stricter local Otari-only assertion flagged the two-provider run.
+The checker had no real credentials for either provider.
+An isolated repeat on the same deployment passed Stage 1 and the stricter
+Otari-only check. Both attempts are included in the follow-up transcript.
 
 ## Pending model evidence
 

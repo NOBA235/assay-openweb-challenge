@@ -1,13 +1,17 @@
 PS> git diff --name-status 0227534..HEAD
 M	.gitignore
 M	README.md
+M	apps/assay-site/engine/model-runner.js
+A	apps/assay-site/engine/otari-pricing.js
 A	deployment/origins.json
 A	docs/phase-5-checks.txt
 A	docs/phase-5-conformance.txt
 A	docs/phase-5-files.txt
+A	docs/phase-5-followup.txt
 A	docs/phase-5.md
 A	scripts/audit-release.mjs
 A	scripts/build-production.mjs
+A	scripts/capture-free-otari.mjs
 A	scripts/check-free-otari.mjs
 A	scripts/check-production.mjs
 A	scripts/release.mjs

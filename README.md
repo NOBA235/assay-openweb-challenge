@@ -44,7 +44,7 @@ The runtime can still store settings in browser storage for this origin.
 
 ## Verify
 
-Run the four network checks and [83 local tests](docs/phase-5-checks.txt) with
+Run the four network checks and [85 local tests](docs/phase-5-followup.txt) with
 Git and Node.js from the repository root. No server or key is required.
 
 ```sh

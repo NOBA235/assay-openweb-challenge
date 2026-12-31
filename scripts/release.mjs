@@ -25,6 +25,14 @@ export function rewrite(text, origins) {
     .replace("Only the three local sandboxes", "Only the three approved sandboxes");
 }
 
+export function hosting(config, origin) {
+  // Vercel otherwise adds wildcard CORS to all static responses. The named
+  // protocol files below this default keep their explicit wildcard overrides.
+  const defaults = config.headers.find(rule => rule.source === "/(.*)");
+  defaults.headers.push({ key: "Access-Control-Allow-Origin", value: origin });
+  return JSON.stringify(config, null, 2) + "\n";
+}
+
 // Start with a new directory for every build, outside the web roots. The
 // tracked-file list excludes local keys, CLI links and unreviewed downloads.
 export function stage(values) {
@@ -47,7 +55,8 @@ export function stage(values) {
       const data = readFileSync(join(root, path));
       const editable = ["agent-manifest.json", "index.html", "assay.hocon", "site-actions.js",
         "bridge/bridge-actions.js", "vercel.json"].includes(relative);
-      writeFileSync(dest, editable ? rewrite(data.toString("utf8"), origins) : data);
+      const content = editable ? rewrite(data.toString("utf8"), origins) : data;
+      writeFileSync(dest, relative === "vercel.json" ? hosting(JSON.parse(content), origins[name]) : content);
     }
     const args = [join(upstream, "build_network.mjs"), join(target, name + ".hocon"),
       "--manifest", join(target, "agent-manifest.json")];

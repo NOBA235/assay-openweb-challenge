@@ -1,0 +1,6 @@
+{
+  "assay": "https://noba235-assay.vercel.app",
+  "bakery": "https://noba235-assay-bakery.vercel.app",
+  "clinic": "https://noba235-assay-clinic.vercel.app",
+  "hostile": "https://noba235-assay-hostile.vercel.app"
+}

@@ -7,4 +7,5 @@
 .env.*
 !.env.example
 .vercel/
+/.assay-build/
 node_modules/

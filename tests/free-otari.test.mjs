@@ -2,11 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { zeroPrice } from "../apps/assay-site/engine/otari-pricing.js";
 import { createLiveRunner } from "../apps/assay-site/engine/model-runner.js";
+import { reviewStep } from "../scripts/capture-free-otari.mjs";
 
 const flat = {
   input_price_per_million: 0, output_price_per_million: "0.000", pricing_tiers: [],
   unit: "token", rates: { text: { input: { price: 0, unit: "token" }, output: { price: 0 } } },
 };
+
+test("single-response review distinguishes provider charges, changed routes and sensitive data", () => {
+  const sample = { served: "ternary-bonsai-27b", estimatedUsd: 0, reportedUsd: null };
+  const key = "unit-only-credential";
+  assert.doesNotThrow(() => reviewStep(sample, key));
+  assert.throws(() => reviewStep({ ...sample, reportedUsd: 0.001 }, key), /charge of USD 0.001/);
+  assert.throws(() => reviewStep({ ...sample, served: "other" }, key), /Served model differs: other/);
+  assert.throws(() => reviewStep({ ...sample, served: key }, key), { message: "Sensitive data. Capture withheld." });
+});
 
 test("real conformance requires explicit zero input, output and auxiliary rates", () => {
   assert.equal(zeroPrice({ pricing: flat }), true);

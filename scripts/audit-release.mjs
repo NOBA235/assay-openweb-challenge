@@ -32,7 +32,8 @@ for (const name of sites) {
     if (!["/(.*)", "/assay-report.json"].includes(source)) paths.add(source);
   }
   if (name === "assay") {
-    for (const path of ["/models.js", "/lab.js", "/engine/model-runner.js", "/examples/open-agentic-web.json"]) paths.add(path);
+    for (const path of ["/models.js", "/lab.js", "/engine/model-runner.js", "/engine/otari-pricing.js",
+      "/examples/open-agentic-web.json"]) paths.add(path);
   }
   for (const path of paths) {
     const url = origin + path;

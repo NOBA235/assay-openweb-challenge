@@ -9,12 +9,7 @@ import { OtariConnect } from "../apps/assay-site/runtime/otari-connect.js";
 import { KeyVault } from "../vendor/agentic-web-ref/conformance/key_vault.mjs";
 import origins from "../deployment/origins.json" with { type: "json" };
 import { reference, root } from "./release.mjs";
-
-export function zeroPrice(model) {
-  const prices = model?.pricing;
-  const zero = n => n === 0 || (typeof n === "string" && /^0(?:\.0+)?$/.test(n));
-  return !!prices && zero(prices.prompt) && zero(prices.completion) && Object.values(prices).every(zero);
-}
+import { otariCatalog, zeroPrice } from "../apps/assay-site/engine/otari-pricing.js";
 
 async function check() {
   const provider = KeyVault.PROVIDERS.find(p => p.id === "otari");
@@ -27,11 +22,15 @@ async function check() {
   const url = provider.origin + provider.modelsPath;
   if (url !== "https://api.otari.ai/api/v1/models" || provider.testModel !== OtariConnect.MODEL ||
       provider.panelModel !== provider.testModel) throw new Error("Unexpected upstream provider configuration.");
-  const res = await fetch(url, { redirect: "error", credentials: "omit", signal: AbortSignal.timeout(15000),
-    headers: { Authorization: "Bearer " + key } });
-  if (!res.ok) throw new Error("Otari model catalog returned HTTP " + res.status + ". No model call was made.");
-  const models = (await res.json()).data;
-  const matches = Array.isArray(models) ? models.filter(item => item.id === provider.testModel) : [];
+  const models = await otariCatalog(OtariConnect.ROUTER, key);
+  const matches = models.filter(item => item.id === provider.testModel);
+  const free = models.filter(item => item.type === "chat" && zeroPrice(item));
+  console.log("Catalog entries:", models.length, "Zero-rate chat models:", free.length);
+  console.log("Zero-rate chat models listing tools:", free.filter(m => m.supported_parameters?.includes("tools")).length);
+  const price = matches[0]?.pricing;
+  if (Number.isFinite(price?.input_price_per_million) && Number.isFinite(price?.output_price_per_million)) {
+    console.log(provider.testModel, "input/output per million tokens:", price.input_price_per_million, price.output_price_per_million);
+  }
   if (matches.length !== 1 || !zeroPrice(matches[0])) {
     throw new Error("A zero rate was not confirmed for " + provider.testModel + ". No model call was made.");
   }

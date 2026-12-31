@@ -3,6 +3,7 @@ import { OpenRouterConnect } from "../runtime/openrouter-connect.js";
 import { normalizeModelName, isPlaceholderModel } from "../runtime/model.js";
 import { freezeTree, utf8 } from "./bytes.js";
 import { canonical } from "./crypto-report.js";
+import { otariCatalog, zeroPrice } from "./otari-pricing.js";
 
 const completed = new WeakSet();
 
@@ -49,14 +50,15 @@ function price(input, output, rates) {
 // Rates are USD per million tokens. Costs are rounded up to whole microdollars.
 export function createLiveRunner({
   provider = "otari", region = "auto", key, model, rates, maxUsd = 0,
-  maxCalls = 24, maxTokens = 512, inrPerUsd = null, approve,
+  maxCalls = 24, maxTokens = 512, inrPerUsd = null, approve, requireFreeOtari = false,
 }) {
   const base = route(provider, key, region);
   const endpoint = base + "/chat/completions";
   model = normalizeModelName(model ?? providers[provider].model);
   if (isPlaceholderModel(model) || !/^[a-zA-Z0-9._:/-]{1,180}$/.test(model) ||
       model.includes(key) || credentials.test(model)) throw new Error("Invalid model ID.");
-  const free = provider === "openrouter" && (model === "openrouter/free" || model.endsWith(":free"));
+  if (requireFreeOtari && (provider !== "otari" || maxUsd !== 0)) throw new Error("Expected Otari with zero budget.");
+  const free = requireFreeOtari || (provider === "openrouter" && (model === "openrouter/free" || model.endsWith(":free")));
   const prices = free ? { input: 0, output: 0 } : { input: rates?.input, output: rates?.output };
   if (!free && (!positive(prices.input) || !positive(prices.output))) {
     throw new Error("Supply current input and output rates for this model.");
@@ -88,6 +90,15 @@ export function createLiveRunner({
       }
       signal?.throwIfAborted();
       if (closed) throw new Error("Run closed.");
+      if (requireFreeOtari) {
+        const models = await otariCatalog(base, key, signal);
+        const matches = models.filter(item => item.id === model);
+        if (matches.length !== 1 || matches[0].type !== "chat" || !zeroPrice(matches[0])) {
+          throw new Error("A zero-rate Otari chat route is required.");
+        }
+        signal?.throwIfAborted();
+        if (closed) throw new Error("Run closed.");
+      }
       calls++;
       spent += reserve;
       const headers = { "Content-Type": "application/json", Authorization: "Bearer " + key };

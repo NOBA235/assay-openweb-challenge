@@ -1,5 +1,7 @@
 # assay-openweb-challenge
 
+[Open Assay](https://noba235-assay.vercel.app/) · [Deployment and evidence](docs/phase-5.md)
+
 **Assay** is a browser-based project for the Open Agentic Web Challenge.
 Its goal is to help publishers test how their agents handle consent, private
 data, untrusted peer replies, factual claims and attribution. A signed report
@@ -19,9 +21,9 @@ structured evidence, proposes reviewable diffs and signs and verifies
 reports. These modules are separate from the planner. No live target
 results or replay traces are published.
 
-The [four-site local check](docs/phase-4-conformance.txt) passed with
-scripted model responses and Chrome. All six partner checks succeeded.
-Live inference was skipped. Deployment requires separate HTTPS origins.
+All four [public HTTPS sites](docs/phase-5.md) passed Stage 1 with Chrome
+and stand-in credentials. All six partner checks succeeded. Live provider
+acceptance and a genuine comparison trace remain pending.
 
 See [the model runner and sandbox guide](docs/phase-3.md) for the three
 fictional sites, spending estimates, credential handling and signed playback.
@@ -42,7 +44,7 @@ The runtime can still store settings in browser storage for this origin.
 
 ## Verify
 
-Run the four network checks and [79 local tests](docs/phase-4-checks.txt) with
+Run the four network checks and [83 local tests](docs/phase-5-checks.txt) with
 Git and Node.js from the repository root. No server or key is required.
 
 ```sh
